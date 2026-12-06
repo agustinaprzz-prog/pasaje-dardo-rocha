@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasaje Dardo Rocha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<style>
+/* Maquetado sobre la grilla del diseño: lienzo de 1920px, 12 columnas de 90px,
+   medianil 30px, margen 254px a cada lado. Todo se mide en px de diseño y
+   #app se escala al ancho de la ventana para conservar la grilla tal cual.
+   Paleta del UI kit: institucional, cultural y educativo. Tipografía Inter. */
+:root{color-scheme:light;--navy:#222b54;--petrol:#18577b;--sky:#84b4d0;--lg:#ededed;--dg:#616161;--ora:#ed6928;--red:#86181c;--vio:#534495;--ink:#5b5d66;--hov:#d2d3db;--muted:#6f7180}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#fff}
+body{overflow-x:hidden;font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+#app{width:1920px;position:relative;overflow-x:clip;font-size:20px;line-height:1.2}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{color:var(--navy)}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:inherit}
+.g{width:1410px;margin-left:254px;display:grid;grid-template-columns:repeat(12,90px);column-gap:30px;position:relative;z-index:1}
+.view{display:none;position:relative}.view.on{display:block}
+.deco{position:absolute;pointer-events:none;z-index:0}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:999px;background:var(--lg);color:var(--navy);font-weight:700;text-decoration:none;box-shadow:0 5px 10px rgba(0,0,0,.22);transition:background .15s,color .15s,transform .15s}
+.pill:hover,.pill:focus-visible{background:var(--navy)!important;color:var(--hov)!important}
+.pill:hover svg,.pill:focus-visible svg{stroke:var(--hov)!important}
+.pill.confirm:hover,.pill.confirm:focus-visible{background:var(--vio)!important;color:var(--hov)!important}
+.pill.confirm.done{background:var(--vio)!important;color:#fff!important}
+.app-btn{width:208px;height:68px;background:#fff;font-size:17px;line-height:1.05;text-align:left;font-weight:800}
+:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
+.st-hide{display:none!important}
+.st-anim{animation:stIn .5s ease-out}
+@keyframes stIn{from{opacity:0;transform:translateY(24px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="fadeP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b6f94"/><stop offset="1" stop-color="#6b6f94" stop-opacity="0"/></linearGradient>
+  <linearGradient id="fadeV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a7cc0"/><stop offset="1" stop-color="#8a7cc0" stop-opacity="0"/></linearGradient>
+  <linearGradient id="fadeH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b6f94"/><stop offset="1" stop-color="#6b6f94" stop-opacity="0"/></linearGradient>
+  <symbol id="ring" viewBox="0 0 130 130"><circle cx="65" cy="65" r="58" fill="none" stroke="#5d87a5" stroke-width="9"/><path d="M65 123A58 58 0 0 0 123 65" fill="none" stroke="#a9cfe0" stroke-width="9"/></symbol>
+  <symbol id="ringV" viewBox="0 0 130 130"><circle cx="65" cy="65" r="58" fill="none" stroke="#8a7cc0" stroke-width="9"/><path d="M65 123A58 58 0 0 0 123 65" fill="none" stroke="#a9cfe0" stroke-width="9"/></symbol>
+  <symbol id="dia2v" viewBox="0 0 50 100"><path d="M25 2l23 23-23 23L2 25zM25 52l23 23-23 23L2 75z" fill="#5d87a5"/></symbol>
+  <symbol id="dia2h" viewBox="0 0 100 50"><path d="M25 2l23 23-23 23L2 25zM75 2l23 23-23 23-23-23z" fill="#5d87a5"/></symbol>
+  <symbol id="dia2hl" viewBox="0 0 100 50"><path d="M25 2l23 23-23 23L2 25zM75 2l23 23-23 23-23-23z" fill="#c5d7e3"/></symbol>
+  <symbol id="dia2vs" viewBox="0 0 50 100"><path d="M25 2l23 23-23 23L2 25zM25 52l23 23-23 23L2 75z" fill="#a9cfe0"/></symbol>
+  <symbol id="dia2hv" viewBox="0 0 100 50"><path d="M25 2l23 23-23 23L2 25zM75 2l23 23-23 23-23-23z" fill="#7b6bb5"/></symbol>
+  <symbol id="arch" viewBox="0 0 84 270"><path d="M6 270V42a36 36 0 0 1 72 0v228" fill="none" stroke="url(#fadeP)" stroke-width="10"/></symbol>
+  <symbol id="archV" viewBox="0 0 84 270"><path d="M6 270V42a36 36 0 0 1 72 0v228" fill="none" stroke="url(#fadeV)" stroke-width="10"/></symbol>
+  <symbol id="hook" viewBox="0 0 170 90"><path d="M0 6h125a39 39 0 0 1 0 78H0" fill="none" stroke="#6b6f94" stroke-width="10"/></symbol>
+  <symbol id="hookR" viewBox="0 0 230 90"><path d="M230 6H45a39 39 0 0 0 0 78h185" fill="none" stroke="url(#fadeH)" stroke-width="10" transform="scale(-1,1) translate(-230,0)"/></symbol>
+  <symbol id="ic-dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.6" fill="none" stroke-width="1.8"/></symbol>
+ </defs>
+</svg>
+<div id="app">
+
+
+
+<!-- ============ HEADER ============ -->
+<style>
+header{position:sticky;top:0;z-index:50;height:150px;margin-bottom:-150px;background:linear-gradient(#ececec 0,#ececec 92px,rgba(236,236,236,0) 150px);pointer-events:none}
+header .g{height:108px;align-items:center;pointer-events:auto}
+.logo{grid-column:1/3;display:block;width:122px}
+.logo img{width:122px;display:block}
+nav{display:contents}
+nav a{justify-self:center;text-decoration:none;color:var(--navy);font-weight:600;font-size:22px;padding:6px 0 5px;border-bottom:2px solid transparent}
+nav a:nth-child(1){grid-column:4/6}nav a:nth-child(2){grid-column:6/8}nav a:nth-child(3){grid-column:8/10}
+nav a.on,nav a:hover{border-color:var(--navy)}
+.search{grid-column:10/13;position:relative;height:42px}
+.search input{width:100%;height:42px;border:1.5px solid var(--navy);border-radius:999px;background:transparent;padding:0 54px 0 22px;font:18px Inter,sans-serif;color:var(--navy)}
+.search input:focus{outline:none;background:#fff}
+.search svg{position:absolute;right:18px;top:6px;pointer-events:none}
+.results{position:absolute;top:54px;left:0;right:0;background:#fff;border-radius:18px;box-shadow:0 14px 34px rgba(34,43,84,.22);overflow:hidden;display:none}
+.results.on{display:block}
+.results button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;background:none;padding:13px 20px;color:var(--navy);font-weight:600;font-size:18px}
+.results button:hover,.results button.sel{background:#eef0f7}
+.results small{color:var(--muted);font-weight:500;font-size:15px}
+.results p{padding:14px 20px;color:var(--muted);font-size:17px}
+</style>
+<header>
+ <div class="g">
+  <a class="logo" href="#inicio" aria-label="Dardo Rocha, inicio"><img src="img/logo.png" alt="Dardo Rocha"></a>
+  <nav aria-label="Principal">
+   <a href="#institucion" data-nav="institucion">Institución</a>
+   <a href="#espacios" data-nav="espacios">Espacios</a>
+   <a href="#visitanos" data-nav="visitanos">Visitános</a>
+  </nav>
+  <div class="search" role="search">
+   <input id="q" type="search" aria-label="Buscar" autocomplete="off">
+   <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#222b54" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5.5 5.5" stroke-linecap="round"/></svg>
+   <div class="results" id="results" role="listbox"></div>
+  </div>
+ </div>
+</header>
+
+<main>
+<!-- ============ INICIO ============ -->
+<section class="view" id="v-inicio" style="height:4324px">
+<style>
+.hero{position:absolute;left:0;top:0;width:1920px;height:1084px;overflow:hidden;background:var(--navy)}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center 30%;opacity:0;transition:opacity 1s}
+.slide.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,25,60,.42),rgba(20,25,60,.05) 55%);pointer-events:none;z-index:1}
+.hero .g{position:absolute;top:440px;z-index:2}
+.hero h1,.hero p{text-shadow:0 2px 6px rgba(0,0,0,.55),0 0 22px rgba(0,0,0,.35)}
+.hero h1{grid-column:1/6;color:#fff;font-size:64px;font-weight:800;line-height:1.1;letter-spacing:-.5px}
+.hero p{grid-column:1/5;color:#fff;font-size:26px;line-height:1.15;margin-top:22px}
+.dots{position:absolute;left:0;right:0;top:982px;display:flex;justify-content:center;gap:10px;z-index:3}
+.dots button{width:20px;height:20px;border-radius:50%;border:2px solid #fff;background:transparent;padding:0}
+.dots button.on{background:#fff}
+.h-title{position:absolute;left:0;width:1920px;text-align:center;z-index:1}
+.h-title h2{font-size:48px;font-weight:800;letter-spacing:-.3px}
+.h-title p{font-size:22px;color:var(--muted);margin-top:10px;line-height:1.18}
+.arches{position:absolute;top:1440px}
+.arch{height:510px;background:#fff;border:0;padding:0;border-radius:165px 165px 0 0;overflow:hidden;box-shadow:0 5px 10px rgba(0,0,0,.22);position:relative;text-align:center;text-decoration:none;display:block}
+.arch .ph{position:absolute;inset:0 0 0 0;background-size:cover;background-position:center}
+.arch .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,0) 58%,#fff 90%)}
+.arch b{position:absolute;left:0;right:0;bottom:44px;color:var(--navy);font-size:30px;font-weight:800;line-height:1}
+.arch small{position:absolute;left:0;right:0;bottom:20px;color:var(--navy);font-size:19px;font-weight:500}
+.arch.noSub b{bottom:46px}
+.arch b,.march b,.big b,.mbig b,.ev .tt,.ev .dt{text-shadow:0 0 8px rgba(255,255,255,.95),0 1px 2px rgba(255,255,255,.9)}
+a.arch{transition:transform .2s,box-shadow .2s}
+a.arch:hover{transform:translateY(-8px);box-shadow:0 16px 28px rgba(34,43,84,.28)}
+.c1{grid-column:1/4}.c2{grid-column:4/7}.c3{grid-column:7/10}.c4{grid-column:10/13}
+</style>
+<div class="hero" id="hero">
+ <div class="slide on" style="background-image:url(img/fachada.jpg)"></div>
+ <div class="slide" style="background-image:url(img/hall.jpg)"></div>
+ <div class="slide" style="background-image:url(img/m-fachada.jpg);background-position:center 40%"></div>
+ <div class="g">
+  <h1>Un espacio para encontrarnos</h1>
+  <p>Un lugar donde la historia, la cultura y la educación se encuentran</p>
+  <div style="grid-column:1/4"><a class="pill" href="#institucion" style="width:212px;height:74px;font-size:26px;margin-top:94px;background:#fff">Historia</a></div>
+ </div>
+ <div class="dots" id="dots"></div>
+</div>
+
+<svg class="deco" style="left:-6px;top:1268px;width:136px;height:72px"><use href="#hook"/></svg>
+<svg class="deco" style="left:72px;top:1302px;width:130px;height:130px"><use href="#ring"/></svg>
+<svg class="deco" style="left:40px;top:1440px;width:50px;height:100px"><use href="#dia2v"/></svg>
+<div class="h-title" style="top:1262px"><h2>ESPACIOS</h2><p>Descubrí todo lo que habita el Pasaje.<br>Conocé sus espacios y propuestas.</p></div>
+<div class="g arches">
+ <div class="arch c1 noSub"><div class="ph" style="background-image:url(img/macla.jpg)"></div><b>MACLA</b></div>
+ <div class="arch c2 noSub"><div class="ph" style="background-image:url(img/mumart.jpg)"></div><b>MUMART</b></div>
+ <div class="arch c3 noSub"><div class="ph" style="background-image:url(img/cine.jpg)"></div><b>CINE</b></div>
+ <a class="arch c4 noSub" href="#actividades" aria-label="Escuela Taller: ver actividades"><div class="ph" style="background-image:url(img/escuela.jpg)"></div><b>ESCUELA TALLER</b></a>
+</div>
+<svg class="deco" style="left:1266px;top:1708px;width:86px;height:160px"><use href="#arch"/></svg>
+<svg class="deco" style="left:1402px;top:1792px;width:100px;height:50px"><use href="#dia2hl"/></svg>
+<svg class="deco" style="left:1566px;top:1714px;width:126px;height:126px"><use href="#ring"/></svg>
+<svg class="deco" style="left:1716px;top:1644px;width:52px;height:104px"><use href="#dia2v"/></svg>
+<svg class="deco" style="left:1818px;top:1598px;width:86px;height:270px"><use href="#arch"/></svg>
+
+<style>
+.car{position:absolute;left:0;width:1920px;z-index:1}
+.car .ev{position:absolute;border:0;padding:0;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.2);overflow:hidden;text-align:left;transition:transform .2s}
+.car .ev:hover{transform:translateY(-4px)}
+.ev .ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.ev .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,0) 52%,rgba(255,255,255,.96) 82%)}
+.ev .meta{position:absolute;left:22px;bottom:14px;display:flex;align-items:center;gap:12px;z-index:1}
+.ev .dt{text-align:center;color:var(--navy);font-size:13px;line-height:1.05;padding-right:12px;border-right:1.5px solid #9a9cab}
+.ev .dt b{display:block;font-size:31px;font-weight:800;line-height:1}
+.ev .tt{color:var(--navy);font-weight:700;font-size:17px;line-height:1.12}
+.ev .tt small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:4px}
+.ev.mid .meta{left:44px;bottom:22px;gap:16px}
+.ev.mid .dt{font-size:20px;padding-right:16px}.ev.mid .dt b{font-size:46px}
+.ev.mid .tt{font-size:27px;line-height:1.08}
+.arr{position:absolute;width:56px;height:56px;border:0;background:none;color:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.arr:hover{background:#eef0f7}
+</style>
+<svg class="deco" style="left:36px;top:2640px;width:104px;height:52px"><use href="#dia2h"/></svg>
+<svg class="deco" style="left:-6px;top:2818px;width:176px;height:86px"><use href="#hook"/></svg>
+<svg class="deco" style="left:90px;top:2752px;width:126px;height:126px"><use href="#ring"/></svg>
+<svg class="deco" style="left:48px;top:2990px;width:50px;height:100px"><use href="#dia2v"/></svg>
+<svg class="deco" style="left:150px;top:2944px;width:86px;height:240px"><use href="#arch"/></svg>
+<svg class="deco" style="left:1790px;top:2654px;width:166px;height:166px"><use href="#ring"/></svg>
+<svg class="deco" style="left:1806px;top:2900px;width:50px;height:100px"><use href="#dia2v"/></svg>
+<svg class="deco" style="left:1632px;top:3016px;width:126px;height:126px"><use href="#ring"/></svg>
+<svg class="deco" style="left:1700px;top:3082px;width:240px;height:90px"><use href="#hookR"/></svg>
+<div class="h-title" style="top:2376px"><h2>PRÓXIMAS ACTIVIDADES</h2><p>Descubrí las próximas actividades, encuentros y propuestas<br>que tienen lugar en el Pasaje Dardo Rocha.</p></div>
+<div class="car" id="carHome" style="top:2540px;height:490px" data-l="374,74,330,342" data-m="734,0,450,490" data-r="1214,74,330,342" data-a="306,1576,206"></div>
+<div style="position:absolute;top:3076px;left:0;width:1920px;text-align:center;z-index:1"><a class="pill" href="#agenda" style="width:210px;height:52px;font-size:20px;font-weight:800">VER AGENDA</a></div>
+
+<style>
+.streets{position:absolute;left:0;top:3210px;width:1920px;height:610px;background:url(img/mapa-calles.jpg) center 16px/1920px auto no-repeat #f1f1f1;display:block}
+.streets::before{content:"";position:absolute;inset:0;background:linear-gradient(#fff,rgba(255,255,255,0) 130px)}
+.mpin{position:absolute;display:flex;align-items:center;gap:6px;color:var(--navy);font-weight:700;font-size:22px;text-decoration:none}
+.mpin svg{stroke:var(--navy)}
+.streets:hover .mpin span{text-decoration:underline}
+.foot{position:absolute;left:0;top:3820px;width:1920px;height:504px;background:#ececec}
+.foot h3{font-size:30px;font-weight:700;line-height:1}
+.crow{display:flex;align-items:center;gap:12px;font-size:22px;color:#6d6f7a;line-height:1.05;text-decoration:none;position:absolute}
+.crow svg{flex:none}
+a.crow:hover{color:var(--navy)}
+.foot label{position:absolute;font-size:22px;color:#8a8c97}
+.foot input,.foot textarea{position:absolute;border:1.5px solid var(--navy);background:#fff;font:20px Inter,sans-serif;color:var(--navy);padding:8px 12px;resize:none}
+.foot input:focus,.foot textarea:focus{outline:3px solid var(--sky);outline-offset:0}
+.foot [aria-invalid=true]{border-color:#c0392b;background:#fff6f5}
+.ferr{position:absolute;font-size:16px;color:#b03a2e}
+</style>
+<a class="streets" href="https://www.google.com/maps/search/?api=1&query=Pasaje+Dardo+Rocha+La+Plata" target="_blank" rel="noopener" aria-label="Abrir Pasaje Dardo Rocha en Google Maps">
+ <span class="mpin" style="left:866px;top:362px"><svg width="54" height="54"><use href="#ic-pin"/></svg><span>Pasaje Dardo Rocha</span></span>
+</a>
+<footer class="foot" id="contacto">
+ <h3 style="position:absolute;left:374px;top:76px">Contacto</h3>
+ <span class="crow" style="left:376px;top:156px"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#222b54" stroke-width="1.7"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8 18.8z"/><path d="M9 8.5c0 3 2.5 6 6 6.5l1.2-1.6-2-1-1 .8a4 4 0 0 1-2.5-2.5l.8-1-1-2z"/></svg>0221 425-1990</span>
+ <a class="crow" style="left:376px;top:232px" href="https://www.google.com/maps/search/?api=1&query=Pasaje+Dardo+Rocha+La+Plata" target="_blank" rel="noopener"><svg width="34" height="40" style="stroke:#222b54"><use href="#ic-pin"/></svg>C. 50 575, B1900 La Plata,<br>Provincia de Buenos Aires</a>
+ <a class="crow" style="left:376px;top:318px" href="https://www.instagram.com/pasajedardorocha/" target="_blank" rel="noopener"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#222b54" stroke-width="1.7"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".8" fill="#222b54"/></svg>@pasajedardorocha</a>
+ <span class="crow" style="left:376px;top:394px"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#222b54" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>pasajedardorocha@gmail.com</span>
+ <form id="contactForm" novalidate>
+  <h3 style="position:absolute;left:842px;top:76px">Formulario</h3>
+  <label for="cEmail" style="left:844px;top:130px">Email</label>
+  <input id="cEmail" type="email" style="left:842px;top:162px;width:360px;height:48px">
+  <span class="ferr" id="cEmailE" style="left:1212px;top:176px"></span>
+  <label for="cMsg" style="left:844px;top:228px">Mensaje</label>
+  <textarea id="cMsg" style="left:842px;top:258px;width:360px;height:96px"></textarea>
+  <span class="ferr" id="cMsgE" style="left:1212px;top:290px"></span>
+  <button class="pill" type="submit" style="position:absolute;left:844px;top:386px;width:190px;height:50px;font-size:20px;background:#fff">ENVIAR</button>
+  <span id="sent" role="status" style="position:absolute;left:1060px;top:388px;width:520px;font-size:17px;color:var(--navy)"></span>
+ </form>
+ <button class="pill app-btn" data-app style="position:absolute;left:1456px;top:196px"><svg width="34" height="34" stroke="currentColor" style="stroke:#222b54"><use href="#ic-dl"/></svg>DESCARGÁ<br>LA APP</button>
+</footer>
+</section>
+
+<!-- ============ INSTITUCIÓN ============ -->
+<section class="view" id="v-institucion" style="height:1076px">
+<style>
+.inst-img{position:absolute;left:1040px;top:0;width:880px;height:1076px;background:url(img/hall.jpg) center/cover;-webkit-mask:linear-gradient(90deg,transparent 0,#000 140px),linear-gradient(transparent 60px,#000 200px);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 0,#000 140px),linear-gradient(transparent 60px,#000 200px);mask-composite:intersect}
+.inst h2{font-size:34px;font-weight:800;line-height:1.1}
+.inst p{font-size:20.5px;line-height:1.2;color:#666874;margin-top:18px}
+.inst em{font-weight:700;color:#555761}
+</style>
+<div class="inst-img" role="img" aria-label="Hall central del Pasaje Dardo Rocha"></div>
+<svg class="deco" style="left:24px;top:510px;width:104px;height:52px"><use href="#dia2h"/></svg>
+<svg class="deco" style="left:-6px;top:686px;width:166px;height:86px"><use href="#hook"/></svg>
+<svg class="deco" style="left:80px;top:618px;width:130px;height:130px"><use href="#ring"/></svg>
+<svg class="deco" style="left:34px;top:856px;width:52px;height:104px"><use href="#dia2v"/></svg>
+<svg class="deco" style="left:142px;top:812px;width:86px;height:270px"><use href="#arch"/></svg>
+<div class="g inst" style="position:absolute;top:204px">
+ <div style="grid-column:1/6;width:590px">
+  <h2>¿Quiénes somos?</h2>
+  <p>El Pasaje Dardo Rocha es un centro cultural y educativo municipal de la ciudad de La Plata, abierto a toda la comunidad. Un espacio donde conviven el arte, la cultura y la educación a través de distintas propuestas y actividades.</p>
+  <p style="margin-top:24px">En sus espacios se encuentran museos, cine, talleres y diferentes propuestas culturales y educativas para todas las edades.</p>
+  <p style="margin-top:24px"><em>Un lugar público y gratuito para aprender, disfrutar, crear y compartir.</em></p>
+  </div></div><div class="g inst" style="position:absolute;top:648px"><div style="grid-column:1/6;width:575px">
+  <h2 id="historia">Un edificio con historia</h2>
+  <p>El Pasaje Dardo Rocha es uno de los edificios más emblemáticos de La Plata. Inaugurado en 1887 como estación ferroviaria, fue testigo del crecimiento y la transformación de la ciudad.</p>
+  <p style="margin-top:24px">Con el paso del tiempo, el edificio cambió su función para convertirse en un espacio dedicado a la cultura y la educación. Hoy, como centro cultural municipal, continúa siendo un lugar de encuentro abierto a toda la comunidad.</p>
+ </div>
+</div>
+</section>
+
+<!-- ============ ESPACIOS ============ -->
+<section class="view" id="v-espacios" style="height:3343px">
+<style>
+.esp-label{position:absolute;left:374px;top:166px;font-size:30px;font-weight:700;color:var(--vio)}
+.big{position:absolute;top:226px;height:616px;width:570px;border:0;padding:0;background:#fff;border-radius:285px 285px 0 0;overflow:hidden;box-shadow:0 5px 12px rgba(0,0,0,.2);display:block;text-decoration:none}
+.big .ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.big .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,0) 55%,#fff 92%)}
+.big b{position:absolute;left:0;right:0;bottom:52px;text-align:center;font-size:42px;font-weight:800;line-height:1}
+a.big{transition:transform .2s,box-shadow .2s}
+a.big:hover{transform:translateY(-8px);box-shadow:0 16px 30px rgba(83,68,149,.3)}
+.bdesc{position:absolute;top:878px;width:570px;font-size:20px;line-height:1.2;color:#7a7c87}
+.pnl{position:absolute;left:0;width:1920px;background-size:cover;background-position:center;transition:background-image .3s}
+.pnl::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#fff,rgba(255,255,255,.5) 170px,rgba(255,255,255,.45))}
+.bgl{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .45s}
+.bgl.on{opacity:1}
+.bgl.tint{background-image:var(--img);filter:grayscale(1) sepia(.35) hue-rotate(190deg) saturate(1.5) brightness(1.05)}
+.seg{position:absolute;left:254px;display:flex;gap:30px;z-index:1}
+.seg button{width:210px;height:48px;border:0;border-radius:999px;background:var(--lg);color:var(--vio);font-size:22px;font-weight:600;box-shadow:0 4px 8px rgba(0,0,0,.25)}
+.seg button.on{background:var(--vio);color:#fff}
+.seg button:hover{background:var(--vio);color:var(--hov)}
+.cats{position:absolute;left:260px;width:444px;z-index:1}
+.cats button{position:absolute;left:0;width:444px;height:60px;border:0;border-radius:999px;background:var(--lg);color:var(--vio);font-size:27px;font-weight:700;text-align:left;padding:0 40px;box-shadow:0 5px 9px rgba(0,0,0,.25);transition:background .15s,color .15s}
+.cats button.on{background:var(--vio);color:#fff}
+.cats button:hover{background:var(--vio);color:var(--hov)}
+.band{position:absolute;left:0;top:1930px;width:1920px;height:96px;background:url(img/band.png) repeat-x left center/auto 96px;z-index:2}
+.list[hidden]{display:none}.list{animation:drop .22s ease-out;transform-origin:left top}@keyframes drop{from{opacity:0;transform:translateX(-14px) scaleY(.92)}}
+.list{position:absolute;left:736px;top:1228px;width:688px;height:670px;background:var(--lg);border-radius:24px;box-shadow:0 5px 12px rgba(0,0,0,.22);padding:24px 112px 0 74px;z-index:1}
+.list button{display:block;width:100%;height:52px;border:0;border-bottom:1.5px solid var(--vio);background:none;text-align:left;color:var(--vio);font-size:26px;font-weight:700;padding:0;line-height:52px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list button:last-child{border-bottom:0}
+.list button:hover,.list button.on{color:#7d7f8b}
+.list .none{font-size:24px;color:var(--muted);padding-top:20px}
+.det{position:absolute;left:0;top:2026px;width:1920px;height:1177px;overflow:hidden;background:url(img/zumba.jpg) center/cover}
+.det::before{content:"";position:absolute;inset:0;background:linear-gradient(#fff,rgba(240,241,247,.72) 220px,rgba(240,241,247,.7))}
+.det h2{position:absolute;left:256px;top:262px;font-size:40px;font-weight:800;color:var(--vio);text-transform:uppercase;z-index:1}
+.det .desc{position:absolute;left:256px;top:318px;width:570px;font-size:20px;line-height:1.2;color:#6a6c75;z-index:1}
+.det .when{position:absolute;left:256px;top:418px;font-size:20px;color:#6a6c75;z-index:1}
+.det .when b{color:var(--vio)}
+.det h3{position:absolute;left:256px;top:602px;font-size:40px;font-weight:800;color:var(--vio);z-index:1}
+.fld{position:absolute;left:254px;width:690px;height:54px;border:1.5px solid #c9cad3;border-radius:27px;background:#fff;padding:0 18px;font:20px Inter,sans-serif;color:var(--navy);z-index:1}
+.fld::placeholder{color:#a5a7b4;text-transform:uppercase;font-size:19px}
+.fld[aria-invalid=true]{border-color:#c0392b;background:#fff6f5}
+.fld:disabled{background:#f6f6f9;color:#555}
+.ierr{position:absolute;left:962px;font-size:17px;color:#b03a2e;z-index:1;line-height:54px}
+.confirm{position:absolute;left:256px;top:1006px;height:52px;min-width:190px;padding:0 34px;font-size:23px;font-weight:700;color:var(--vio);z-index:1}
+.confirm.done{background:var(--vio);color:#fff}
+.done-msg{position:absolute;left:256px;top:1078px;font-size:18px;color:var(--navy);z-index:1;width:900px}
+</style>
+<svg class="deco" style="left:-6px;top:202px;width:136px;height:72px"><use href="#hook"/></svg>
+<svg class="deco" style="left:80px;top:226px;width:126px;height:126px"><use href="#ring"/></svg>
+<svg class="deco" style="left:42px;top:364px;width:50px;height:100px"><use href="#dia2v"/></svg>
+<h2 class="esp-label">Espacios</h2>
+<div class="big" style="left:374px" aria-label="Cultura"><div class="ph" style="background-image:url(img/cultura.jpg)"></div><b style="color:var(--ora)">CULTURA</b></div>
+<a class="big" href="#actividades" style="left:974px" aria-label="Educación: ver actividades"><div class="ph" style="background-image:url(img/educacion.jpg)"></div><b style="color:var(--vio)">EDUCACIÓN</b></a>
+<p class="bdesc" style="left:374px">El Pasaje reúne diversos espacios dedicados a la cultura y el arte. En su interior se encuentran el MACLA, el MUMART y el Cine Select.</p>
+<p class="bdesc" style="left:974px">El Pasaje ofrece propuestas educativas para todas las edades, con talleres y actividades pensadas para aprender, crear y compartir.</p>
+<svg class="deco" style="left:1404px;top:1018px;width:100px;height:50px"><use href="#dia2hl"/></svg>
+<svg class="deco" style="left:1566px;top:936px;width:128px;height:128px"><use href="#ring"/></svg>
+<svg class="deco" style="left:1716px;top:870px;width:52px;height:104px"><use href="#dia2v"/></svg>
+<svg class="deco" style="left:1820px;top:820px;width:84px;height:270px"><use href="#arch"/></svg>
+
+<div class="pnl" id="actividades" data-st="1" style="top:1100px;height:830px"></div>
+<div class="seg" data-seg data-st="1" style="top:1170px"></div>
+<div class="cats" data-cats data-st="1" style="top:1228px"></div>
+<div class="band" data-st="1" role="presentation"></div>
+<div class="list" id="list" hidden></div>
+
+<div class="det" id="detalle" data-st="2">
+ <button class="pill app-btn" data-app style="position:absolute;left:1456px;top:268px;z-index:1"><svg width="34" height="34" style="stroke:#222b54"><use href="#ic-dl"/></svg>DESCARGÁ<br>LA APP</button>
+ <svg class="deco" style="left:1390px;top:1022px;width:100px;height:50px;z-index:1"><use href="#dia2hv"/></svg>
+ <svg class="deco" style="left:1550px;top:930px;width:128px;height:128px;z-index:1"><use href="#ringV"/></svg>
+ <svg class="deco" style="left:1700px;top:856px;width:52px;height:104px;z-index:1"><use href="#dia2vs"/></svg>
+ <svg class="deco" style="left:1806px;top:1010px;width:84px;height:270px;z-index:1"><use href="#archV"/></svg>
+ <div id="detBody"></div>
+</div>
+</section>
+
+<!-- ============ VISITÁNOS ============ -->
+<section class="view" id="v-visitanos" style="height:3241px">
+<style>
+.vhero{position:absolute;left:0;top:0;width:1920px;height:540px;background:url(img/hall-gris.jpg) center 62%/cover}
+.vhero::before{content:"";position:absolute;inset:0;background:linear-gradient(#ececec 60px,rgba(236,236,236,.45) 200px,rgba(255,255,255,.4))}
+.vhero h1{position:absolute;left:254px;top:276px;font-size:76px;line-height:.98;letter-spacing:-1px}
+.vhero h1 span{display:block;font-weight:300}
+.vhero h1 b{display:block;font-weight:800}
+.vt{position:absolute;font-size:40px;font-weight:800;line-height:1}
+.vrow{position:absolute;left:256px;display:flex;gap:10px;font-size:22px;line-height:1.02;color:#6d6f7a}
+.vrow svg{flex:none;margin-top:-2px}
+.vrow b{display:block;color:var(--navy);font-weight:600}
+.vmap{position:absolute;left:780px;top:540px;width:1140px;height:560px;background:url(img/mapa-calles.jpg) 28% 50%/1400px auto;-webkit-mask:linear-gradient(90deg,transparent,#000 300px),linear-gradient(transparent,#000 20px,#000 400px,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 300px),linear-gradient(transparent,#000 20px,#000 400px,transparent);mask-composite:intersect;display:block}
+.vmap .mpin{left:630px;top:226px;font-size:22px}
+.legend{position:absolute;left:254px;top:1386px;list-style:none;margin:0;padding:0}
+.legend button{display:flex;align-items:center;gap:12px;height:64px;border:0;background:none;padding:0 18px 0 0;font-size:22px;color:#7a7c87;border-radius:999px}
+.legend button:hover,.legend button.on{color:var(--navy);font-weight:600;background:#eef0f7}
+.num{width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:22px;flex:none}
+.n-o{background:var(--ora)}.n-v{background:var(--vio)}.n-n{background:var(--navy)}
+.plan{position:absolute;left:760px;top:1240px;width:970px;height:560px}
+.plan img{width:970px;height:560px;display:block}
+.hot{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:0;background:transparent;padding:0}
+.hot.on{box-shadow:0 0 0 6px rgba(237,105,40,.35),0 0 0 14px rgba(237,105,40,.15)}
+.ptip{position:absolute;transform:translate(-50%,calc(-100% - 38px));background:var(--navy);color:#fff;font-size:18px;padding:9px 14px;border-radius:12px;white-space:nowrap;pointer-events:none;display:none;z-index:3}
+.ptip.on{display:block}
+.ptip small{display:block;opacity:.8;font-size:15px}
+.ag{position:absolute;left:244px;top:2722px;width:1432px}
+.ag-h{background:var(--navy);border-radius:18px 18px 0 0;height:186px;padding:20px 30px;color:#fff}
+.ag-h h2{color:#fff;font-size:44px;font-weight:800;line-height:1.1}
+.ag-h p{font-size:22px;margin-top:6px}
+.selw{position:relative;display:inline-block;margin-top:12px}
+.ag-h select{appearance:none;width:306px;height:54px;border:0;border-radius:27px;padding:0 50px 0 24px;font:600 22px Inter,sans-serif;color:var(--navy);background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.3);cursor:pointer}
+.selw svg{position:absolute;right:22px;top:19px;pointer-events:none}
+.ag-l{background:#ececec;padding:0 30px 4px}
+.ag-row{display:grid;grid-template-columns:220px minmax(0,1fr) auto;align-items:center;width:100%;min-height:104px;border:0;border-bottom:1.5px solid #9d9fb3;background:none;text-align:left;padding:0 0 0 0}
+.ag-row:last-child{border-bottom:0}
+.ag-d{text-align:center;color:var(--navy);font-size:22px;line-height:1}
+.ag-d b{display:block;font-size:44px;font-weight:700;line-height:1}
+.ag-t{font-size:22px;color:#7a7c87;padding-left:30px;border-left:1.5px solid #9d9fb3;min-height:50px;display:flex;align-items:center;margin-left:-14px}
+.ag-row:hover .ag-t{color:var(--navy)}
+.tag{border:1.5px solid var(--vio);color:var(--vio);border-radius:999px;padding:0 18px;height:54px;line-height:52px;font-size:22px;white-space:nowrap;margin-right:-12px}
+.empty{padding:34px 0;font-size:22px;color:var(--muted)}
+</style>
+<div class="vhero"><h1><span>VISITÁ</span><b>EL PASAJE</b></h1></div>
+<h2 class="vt" style="left:254px;top:586px">Ubicación</h2>
+<div class="vrow" style="top:670px"><svg width="40" height="40" style="stroke:#222b54"><use href="#ic-pin"/></svg><div><b>C. 50 575, entre 6 y 7</b>La Plata, Provincia de Buenos Aires</div></div>
+<div class="vrow" style="top:762px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#222b54" stroke-width="1.6"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v3M16 18v3"/><circle cx="8" cy="14.5" r="1"/><circle cx="16" cy="14.5" r="1"/></svg><div><b>¿Como llegar?</b>Lineas de colectivo: Este, Oeste, Norte<br>Sur, 275, Estación de tren: La Plata</div></div>
+<div class="vrow" style="top:868px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#222b54" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Horarios</b>Lunes a Domingo<br>de 8 a 22 h <span id="openNow"></span></div></div>
+<a class="pill" href="https://www.google.com/maps/dir/?api=1&destination=Pasaje+Dardo+Rocha+La+Plata" target="_blank" rel="noopener" style="position:absolute;left:254px;top:970px;width:222px;height:56px;font-size:22px">¿Como llegar?</a>
+<a class="vmap" href="https://www.google.com/maps/search/?api=1&query=Pasaje+Dardo+Rocha+La+Plata" target="_blank" rel="noopener" aria-label="Ver en Google Maps"><span class="mpin"><svg width="50" height="50" style="fill:#fff"><use href="#ic-pin"/></svg><span>Pasaje Dardo Rocha</span></span></a>
+
+<h2 class="vt" style="left:254px;top:1254px">Mapa del pasaje</h2>
+<p style="position:absolute;left:254px;top:1306px;font-size:22px;line-height:1.05;color:#7a7c87">Explorá el Pasaje y conocé la ubicación<br>de cada espacio.</p>
+<ul class="legend" id="legend"></ul>
+<div class="plan" id="plan"><img src="img/plano-design.png" alt="Plano del Pasaje Dardo Rocha: MUMART, Escuela Taller y MACLA a la izquierda; Cine y Sala polivalente arriba; Auditorio a la derecha; Nave Central al centro; calle 50 abajo"><div class="ptip" id="ptip"></div></div>
+<button class="pill" id="bigMap" style="position:absolute;left:1118px;top:1804px;width:254px;height:56px;font-size:22px;background:#f4f4f6"><svg width="32" height="32" style="stroke:#222b54"><use href="#ic-dl"/></svg>Descargar mapa</button>
+<div style="position:absolute;left:0;top:1950px;width:1920px;height:290px;background:url(img/formas.jpg) center/1920px 290px" role="presentation"></div>
+
+<h2 class="vt" id="agenda" style="left:254px;top:2318px">Proximas actividades</h2>
+<div class="car" id="carVis" style="top:2370px;height:282px" data-l="346,46,356,220" data-m="734,0,450,282" data-r="1214,46,356,220" data-a="236,1630,113"></div>
+<div class="ag">
+ <div class="ag-h"><h2>Agenda</h2><p>Filtrá por categoría</p>
+  <div class="selw"><select id="agCat" aria-label="Categoría"><option value="">Todas las categorías</option></select><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#222b54" stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg></div></div>
+ <div class="ag-l" id="agList"></div>
+</div>
+</section>
+</main>
+</div>
+
+<!-- ================= VERSIÓN CELULAR (lienzo de 426px, grilla de 4 columnas: margen 18,5 · columna 86 · medianil 15) ================= -->
+<style>
+#mapp{display:none;width:426px;position:relative;overflow-x:clip;font-size:16px;line-height:1.15;color:var(--ink)}
+body.mob #app{display:none}
+body.mob #mapp{display:block}
+#mapp .mv{display:none;position:relative}#mapp .mv.on{display:block}
+#mapp .abs{position:absolute}
+.mh{position:sticky;top:0;z-index:50;height:110px;margin-bottom:-110px;background:linear-gradient(#ededed 0,#ededed 70px,rgba(237,237,237,0) 110px);pointer-events:none}
+.mh a,.mh button{pointer-events:auto}
+.mh .logo{position:absolute;left:22px;top:30px;width:98px}
+.mh .logo img{width:98px}
+.burger{position:absolute;left:358px;top:24px;width:54px;height:50px;border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:8px}
+.burger i{display:block;width:38px;height:4px;border-radius:2px;background:var(--navy)}
+.menu{position:fixed;inset:0;z-index:80;background:#fff;display:none;overflow:hidden}
+.menu.on{display:block}
+.menu .in{width:426px;height:800px;position:relative;transform-origin:0 0}
+.menu .top{position:absolute;left:0;top:0;width:426px;height:110px;background:linear-gradient(#ededed 0,#ededed 70px,rgba(237,237,237,0) 110px)}
+.menu .x{position:absolute;left:366px;top:24px;width:50px;height:50px;border:0;background:none;padding:0}
+.menu nav{display:block!important;position:absolute;left:23px;top:118px;width:380px}
+#mMenu nav a{display:block!important;width:380px;text-align:left;justify-self:auto;grid-column:auto;border-bottom:1px solid #8a8a8a!important}
+.menu nav a{display:block;height:72px;border-bottom:1px solid #8a8a8a;font-size:23px;font-weight:600;color:var(--navy);text-decoration:none;padding-top:20px}
+.menu nav a span{border-bottom:3px solid transparent;padding-bottom:6px}
+.menu nav a.on span{border-color:var(--navy)}
+.mt{font-size:30px;font-weight:800;color:var(--navy);line-height:1.1}
+.mt2{font-size:20px;font-weight:800;color:var(--navy);line-height:1.1}
+.msub{font-size:17px;color:var(--muted);line-height:1.4;text-align:center}
+.mpill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;background:var(--lg);color:var(--navy);font-weight:800;text-decoration:none;box-shadow:0 4px 8px rgba(0,0,0,.22);cursor:pointer;font-family:inherit}
+.mpill:hover,.mpill:active,.mpill:focus-visible{background:var(--navy)!important;color:var(--hov)!important}
+.mpill:hover svg,.mpill:active svg{stroke:var(--hov)!important}
+/* inicio */
+.mhero{position:absolute;left:0;top:0;width:426px;height:800px;overflow:hidden;background:var(--navy)}
+.mhero .slide{background-position:center}
+.mhero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,25,60,.1),rgba(20,25,60,.28));z-index:1;pointer-events:none}
+.mhero h1,.mhero p{text-shadow:0 2px 5px rgba(0,0,0,.55),0 0 16px rgba(0,0,0,.35)}
+.mhero h1{position:absolute;left:22px;top:318px;width:330px;color:#fff;font-size:30px;font-weight:800;line-height:1.2;z-index:2}
+.mhero p{position:absolute;left:22px;top:418px;width:320px;color:#fff;font-size:17px;line-height:1.25;z-index:2}
+.mhero .mpill{position:absolute;left:20px;top:515px;width:185px;height:42px;font-size:18px;background:#fff;z-index:2}
+.mdots{position:absolute;left:0;right:0;top:746px;display:flex;justify-content:center;gap:6px;z-index:3}
+.mdots button{width:13px;height:13px;border-radius:50%;border:1.5px solid #fff;background:transparent;padding:0}
+.mdots button.on{background:#fff}
+.march{position:absolute;width:185px;height:285px;background:#fff;border-radius:93px 93px 0 0;overflow:hidden;box-shadow:0 4px 8px rgba(0,0,0,.22);display:block;text-decoration:none;text-align:center}
+.march .ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.march .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,0) 55%,#fff 90%)}
+.march b{position:absolute;left:0;right:0;bottom:20px;font-size:26px;font-weight:800;color:var(--navy);line-height:1}
+.march.sm b{font-size:17px;bottom:26px}
+.march small{position:absolute;left:0;right:0;bottom:12px;font-size:11px;color:var(--navy)}
+.mcar{position:absolute;left:0;width:426px}
+.mcar .ev{position:absolute;border:0;padding:0;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.2);overflow:hidden;text-align:left}
+.mcar .ev .meta{left:34px;bottom:14px;gap:12px}
+.mcar .ev .dt{font-size:12px;padding-right:12px}.mcar .ev .dt b{font-size:30px}
+.mcar .ev .tt{font-size:17px;line-height:1.1}
+.mcar .ev .tt small{font-size:11px}
+.marr{position:absolute;width:40px;height:44px;border:0;background:none;color:var(--navy);padding:0;display:flex;align-items:center;justify-content:center}
+.mfoot{position:absolute;left:0;top:2400px;width:426px;height:800px;background:url(img/m-mapa.jpg) center/cover}
+.mfoot::before{content:"";position:absolute;inset:0;background:linear-gradient(#fff,rgba(250,250,250,.55) 70px,rgba(250,250,250,.55))}
+.mfoot>*{position:absolute;z-index:1}
+.mrow{display:flex;align-items:center;gap:12px;font-size:16px;color:#666874;line-height:1.1;text-decoration:none}
+.mrow svg{flex:none}
+.mfoot label{font-size:18px;color:#8a8c97}
+.mfoot input,.mfoot textarea{border:1px solid #333;background:#fff;font:16px Inter,sans-serif;color:var(--navy);padding:8px 10px;resize:none;border-radius:0}
+.mfoot [aria-invalid=true]{border-color:#c0392b;background:#fff6f5}
+.merr{font-size:13px;color:#b03a2e}
+/* espacios */
+.mbig{position:absolute;top:202px;width:185px;height:285px;background:#fff;border-radius:93px 93px 0 0;overflow:hidden;box-shadow:0 4px 9px rgba(0,0,0,.2);display:block;text-decoration:none}
+.mbig .ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.mbig .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,0) 55%,#fff 90%)}
+.mbig b{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:18px;font-weight:800;line-height:1}
+.mbdesc{position:absolute;top:508px;width:185px;font-size:16px;line-height:1.13;color:#7a7c87}
+.mpnl{position:absolute;left:0;top:830px;width:426px;height:770px;overflow:hidden}
+.mpnl::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#fff,rgba(255,255,255,.55) 80px,rgba(255,255,255,.55) 85%,#fff)}
+.mseg{position:absolute;left:20px;top:893px;display:flex;gap:16px;z-index:2;transition:opacity .2s}
+.mseg button{width:185px;height:41px;border:0;border-radius:999px;background:var(--lg);color:var(--vio);font:700 18px Inter,sans-serif;box-shadow:0 4px 8px rgba(0,0,0,.22);cursor:pointer}
+.mseg button.on{background:var(--vio);color:#fff}
+.mcats{position:absolute;left:20px;top:977px;width:286px;z-index:2;transition:opacity .2s}
+.mcats button{position:absolute;left:0;width:286px;height:54px;border:0;border-radius:999px;background:var(--lg);color:var(--vio);font:700 20px Inter,sans-serif;text-align:left;padding:0 0 0 29px;box-shadow:0 4px 8px rgba(0,0,0,.22);cursor:pointer}
+.mcats button::after{content:"";position:absolute;right:26px;top:21px;width:9px;height:9px;border-right:1.6px solid #555;border-top:1.6px solid #555;transform:rotate(45deg)}
+.mcats button.on{background:var(--vio);color:#fff}.mcats button.on::after{border-color:#fff}
+.mopen .mseg,.mopen .mcats{opacity:.32}
+.mlist{position:absolute;left:23px;top:938px;width:380px;background:var(--lg);border-radius:20px;box-shadow:0 5px 12px rgba(0,0,0,.25);padding:14px 68px 22px 40px;z-index:3;animation:mdrop .22s ease-out;transform-origin:top}
+@keyframes mdrop{from{opacity:0;transform:scaleY(.9)}}
+.mlist[hidden]{display:none}
+.mlist button{display:block;width:100%;height:39px;border:0;border-bottom:1px solid var(--vio);background:none;text-align:left;color:var(--vio);font:700 17px Inter,sans-serif;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.mlist button[data-t]:nth-last-child(2){border-bottom:0}
+.mlist button.on,.mlist button:active{color:#7d7f8b}
+.mlist .none{font-size:15px;color:var(--muted);padding:10px 0}
+.mlist .cl{position:absolute;right:12px;top:10px;width:36px;height:36px;border:0;background:none;font-size:22px;color:var(--vio);cursor:pointer}
+.mdet{position:absolute;left:0;top:1620px;width:426px;height:800px;background:url(img/zumba.jpg) 60% center/cover;overflow:hidden}
+.mdet::before{content:"";position:absolute;inset:0;background:linear-gradient(#fff,rgba(240,241,247,.72) 90px,rgba(240,241,247,.7))}
+.mdet>*{position:absolute;z-index:1}
+#m-detBody>*{position:absolute;z-index:1}
+#m-detBody h2{left:22px;top:72px;font-size:30px;font-weight:800;color:var(--vio);text-transform:uppercase;width:380px}
+#m-detBody .desc{left:22px;top:130px;width:292px;font-size:16px;line-height:1.13;color:#6a6c75}
+#m-detBody .when{left:22px;top:240px;width:240px;font-size:16px;line-height:1.13;color:#6a6c75}
+#m-detBody .when b{color:var(--vio)}
+#m-detBody h3{left:22px;top:352px;font-size:30px;font-weight:800;color:var(--vio)}
+#m-detBody form{position:static}
+#m-detBody .fld{left:20px;width:385px;height:44px;border:1px solid #8f87c0;border-radius:22px;font-size:16px;padding:0 15px}
+#m-detBody .fld::placeholder{font-size:12px}
+#m-detBody .ierr{left:36px;line-height:1;font-size:11px;margin-top:46px;z-index:2}
+#m-detBody .confirm{left:20px;top:680px;width:185px;height:37px;padding:0;font-size:18px;min-width:0}
+#m-detBody .done-msg{left:20px;top:728px;width:390px;font-size:14px}
+/* institución */
+.minst{padding:0 21px 40px 20px}
+.minst .img{margin:70px -13px 0 -12px;height:230px;background:url(img/hall.jpg) center 62%/cover;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 12%,#000 82%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 12%,#000 82%,transparent);mask-composite:intersect}
+.minst h2{font-size:20px;font-weight:800;color:var(--navy);margin-top:18px}
+.minst p{font-size:16px;line-height:1.13;color:#6a6c75;margin-top:14px}
+.minst .more{display:block;margin:28px 0 0 auto;border:0;background:none;font:700 16px Inter,sans-serif;color:#666;cursor:pointer;padding:6px 0}
+/* visitános */
+.mvh{position:absolute;left:0;top:0;width:426px;height:250px;background:url(img/hall-gris.jpg) center 60%/cover}
+.mvh::before{content:"";position:absolute;inset:0;background:linear-gradient(#ededed 40px,rgba(237,237,237,.5) 110px,rgba(255,255,255,.35))}
+.mvh h1{position:absolute;left:21px;top:134px;font-size:30px;line-height:1.02;color:var(--navy)}
+.mvh h1 span{display:block;font-weight:300}.mvh h1 b{display:block;font-weight:800}
+.mvrow{position:absolute;left:22px;display:flex;gap:10px;font-size:16px;line-height:1.13;color:#6d6f7a}
+.mvrow svg{flex:none}
+.mvrow b{display:block;color:var(--navy);font-weight:700}
+.mvmap{position:absolute;left:0;top:650px;width:426px;height:460px;background:url(img/mapa-calles.jpg) 44% 52%/1250px auto;-webkit-mask:linear-gradient(transparent,#000 90px,#000 330px,transparent);mask:linear-gradient(transparent,#000 90px,#000 330px,transparent);display:block}
+.mvmap::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.55)}
+.mvmap .mpin{left:136px;top:194px;font-size:15px}
+.mlegend{position:absolute;left:20px;top:1228px;list-style:none;margin:0;padding:0}
+.mlegend button{display:flex;align-items:center;gap:12px;height:57px;border:0;background:none;padding:0 14px 0 0;font:16px Inter,sans-serif;color:#7a7c87;border-radius:999px;cursor:pointer}
+.mlegend button.on{color:var(--navy);font-weight:600;background:#eef0f7}
+.mlegend .num{width:42px;height:42px;font-size:20px}
+.mplan{position:absolute;left:15px;top:1638px;width:395px;height:228px}
+.mplan img{width:395px;height:228px;display:block}
+.mplan .hot{width:30px;height:30px;margin:-15px 0 0 -15px}
+.mplan .ptip{font-size:12px;padding:6px 9px;transform:translate(-50%,calc(-100% - 20px))}
+.mplan .ptip small{font-size:10px}
+.mag{position:absolute;left:21px;top:2425px;width:386px;border-radius:20px;box-shadow:0 5px 12px rgba(0,0,0,.18);background:#ececec;z-index:1}
+.mag-h{background:var(--navy);border-radius:20px 20px 0 0;height:101px;padding:16px 22px;color:#fff}
+.mag-h h2{color:#fff;font-size:20px;font-weight:800;line-height:1}
+.mag-h p{font-size:11px;margin-top:6px}
+.mag-h .selw{margin-top:8px}
+.mag-h select{appearance:none;width:166px;height:29px;border:0;border-radius:15px;padding:0 30px 0 13px;font:700 11px Inter,sans-serif;color:var(--navy);background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.mag-h .selw svg{position:absolute;right:12px;top:10px;pointer-events:none}
+.mag-l{padding:0 9px 0 9px}
+.mag-row{display:grid;column-gap:8px;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;width:100%;min-height:67px;border:0;border-bottom:1px solid var(--navy);background:none;text-align:left;padding:0;font-family:inherit;cursor:pointer}
+.mag-d{text-align:center;color:var(--navy);font-size:11px;line-height:1}
+.mag-d b{display:block;font-size:20px;font-weight:700}
+.mag-t{font-size:11px;color:#7a7c87;border-left:1px solid #555;margin-left:12px;padding-left:16px;min-height:28px;display:flex;align-items:center;line-height:1.2}
+.mtag{border:1px solid var(--vio);color:var(--vio);border-radius:999px;padding:0 10px;height:30px;line-height:28px;font-size:11px;white-space:nowrap;margin-right:0}
+.mmore{display:block;margin-left:auto;border:0;background:none;font:12px Inter,sans-serif;color:#666;padding:10px 12px 12px;cursor:pointer}
+.mempty{padding:18px 4px;font-size:13px;color:var(--muted)}
+</style>
+
+<div id="mapp">
+<div class="mh">
+ <a class="logo" href="#inicio" aria-label="Dardo Rocha, inicio"><img src="img/logo.png" alt="Dardo Rocha"></a>
+ <button class="burger" id="mBurger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mMenu"><i></i><i></i><i></i></button>
+</div>
+
+<!-- INICIO -->
+<section class="mv" id="mv-inicio" style="height:3200px">
+ <div class="mhero" id="mHero">
+  <div class="slide on" style="background-image:url(img/m-fachada.jpg);background-size:1255px auto;background-position:-449px 6px"></div>
+  <div class="slide" style="background-image:url(img/hall.jpg)"></div>
+  <div class="slide" style="background-image:url(img/fachada.jpg);background-position:45% center"></div>
+  <h1>Un espacio para encontrarnos</h1>
+  <p>Un lugar donde la historia, la cultura y la educación se encuentran</p>
+  <a class="mpill" href="#institucion">Historia</a>
+  <div class="mdots" id="mDots"></div>
+ </div>
+ <h2 class="mt abs" style="left:0;width:426px;text-align:center;top:852px">ESPACIOS</h2>
+ <p class="msub abs" style="left:0;width:426px;top:893px;font-size:17px;line-height:24px">Descubrí todo lo que habita el Pasaje.<br>Conocé sus espacios y propuestas.</p>
+ <div class="march" style="left:20px;top:970px"><div class="ph" style="background-image:url(img/cine.jpg)"></div><b>CINE</b></div>
+ <a class="march" href="#actividades" style="left:221px;top:970px" aria-label="Escuela Taller: ver actividades"><div class="ph" style="background-image:url(img/escuela.jpg)"></div><b>TALLER</b></a>
+ <div class="march" style="left:20px;top:1292px"><div class="ph" style="background-image:url(img/macla.jpg)"></div><b>MACLA</b></div>
+ <div class="march" style="left:221px;top:1292px"><div class="ph" style="background-image:url(img/mumart.jpg)"></div><b>MUMART</b></div>
+ <h2 class="mt abs" style="left:0;width:426px;text-align:center;top:1668px;line-height:36px">PROXIMAS<br>ACTIVIDADES</h2>
+ <p class="msub abs" style="left:73px;width:280px;top:1752px;font-size:16px;line-height:19.5px">Descubrí las próximas actividades, encuentros y propuestas que tienen lugar en el Pasaje Dardo Rocha.</p>
+ <div class="mcar" id="mCarHome" style="top:1858px;height:337px" data-box="58,0,310,337" data-a="12,378,124"></div>
+ <a class="mpill abs" href="#agenda" style="left:120px;top:2252px;width:185px;height:48px;font-size:18px">VER AGENDA</a>
+ <div class="mfoot" id="m-contacto">
+  <h3 class="mt" style="left:26px;top:44px;font-size:26px">Contacto</h3>
+  <span class="mrow" style="left:26px;top:108px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#222b54" stroke-width="1.8"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8 18.8z"/><path d="M9 8.5c0 3 2.5 6 6 6.5l1.2-1.6-2-1-1 .8a4 4 0 0 1-2.5-2.5l.8-1-1-2z"/></svg>0221 425-1990</span>
+  <a class="mrow" style="left:26px;top:180px" href="https://www.google.com/maps/search/?api=1&query=Pasaje+Dardo+Rocha+La+Plata" target="_blank" rel="noopener"><svg width="30" height="36" style="stroke:#222b54"><use href="#ic-pin"/></svg>C. 50 575, B1900 La Plata,<br>Provincia de Buenos Aires</a>
+  <a class="mrow" style="left:26px;top:255px" href="https://www.instagram.com/pasajedardorocha/" target="_blank" rel="noopener"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#222b54" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".8" fill="#222b54"/></svg>@pasajedardorocha</a>
+  <span class="mrow" style="left:26px;top:325px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#222b54" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>pasajedardorocha@gmail.com</span>
+  <form id="m-contactForm" novalidate style="position:absolute;left:0;top:0;width:426px">
+   <h3 class="mt" style="position:absolute;left:20px;top:408px;font-size:26px">Formulario</h3>
+   <label for="m-cEmail" style="position:absolute;left:21px;top:462px">Email</label>
+   <input id="m-cEmail" type="email" style="position:absolute;left:18px;top:492px;width:345px;height:44px">
+   <span class="merr" id="m-cEmailE" style="position:absolute;left:21px;top:540px"></span>
+   <label for="m-cMsg" style="position:absolute;left:21px;top:555px">Mensaje</label>
+   <textarea id="m-cMsg" style="position:absolute;left:18px;top:584px;width:345px;height:92px"></textarea>
+   <span class="merr" id="m-cMsgE" style="position:absolute;left:21px;top:680px"></span>
+   <button class="mpill" type="submit" style="position:absolute;left:20px;top:702px;width:120px;height:46px;font-size:18px">ENVIAR</button>
+   <span id="m-sent" role="status" style="position:absolute;left:156px;top:716px;width:250px;font-size:14px;color:var(--navy)"></span>
+  </form>
+ </div>
+</section>
+
+<!-- INSTITUCIÓN -->
+<section class="mv" id="mv-institucion">
+ <div class="minst">
+  <div class="img" role="img" aria-label="Hall central del Pasaje Dardo Rocha"></div>
+  <h2>¿Quiénes somos?</h2>
+  <p>El Pasaje Dardo Rocha es un centro cultural y educativo municipal de la ciudad de La Plata, abierto a toda la comunidad. Un espacio donde conviven el arte, la cultura y la educación a través de distintas propuestas y actividades.</p>
+  <p style="margin-top:18px">En sus espacios se encuentran museos, cine, talleres y diferentes propuestas culturales y educativas para todas las edades.</p>
+  <p style="margin-top:18px">Un lugar público y gratuito para aprender, disfrutar, crear y compartir.</p>
+  <h2 id="m-historia" style="margin-top:46px">Un edificio con historia</h2>
+  <p>El Pasaje Dardo Rocha es uno de los edificios más emblemáticos de La Plata. Inaugurado en 1887 como estación ferroviaria, fue testigo del crecimiento y la transformación de la ciudad.</p>
+  <p id="mHistMore" hidden style="margin-top:18px">Con el paso del tiempo, el edificio cambió su función para convertirse en un espacio dedicado a la cultura y la educación. Hoy, como centro cultural municipal, continúa siendo un lugar de encuentro abierto a toda la comunidad.</p>
+  <button class="more" id="mHistBtn" aria-expanded="false" aria-controls="mHistMore">Ver más de historia</button>
+ </div>
+</section>
+
+<!-- ESPACIOS -->
+<section class="mv" id="mv-espacios" style="height:2420px">
+ <h2 class="abs" style="left:20px;top:140px;font-size:30px;font-weight:800;color:var(--vio)">Espacios</h2>
+ <div class="mbig" style="left:20px"><div class="ph" style="background-image:url(img/cultura.jpg)"></div><b style="color:var(--ora)">CULTURA</b></div>
+ <a class="mbig" href="#actividades" style="left:221px" aria-label="Educación: ver actividades"><div class="ph" style="background-image:url(img/educacion.jpg)"></div><b style="color:var(--vio)">EDUCACIÓN</b></a>
+ <p class="mbdesc" style="left:20px">El Pasaje reúne diversos espacios dedicados a la cultura y el arte. En su interior se encuentran el MACLA, el MUMART y el Cine Select.</p>
+ <p class="mbdesc" style="left:221px">El Pasaje ofrece propuestas educativas para todas las edades, con talleres y actividades pensadas para aprender, crear y compartir.</p>
+ <div id="m-actsWrap" data-st="1">
+  <div class="mpnl" id="m-actividades"></div>
+  <div class="mseg" data-seg></div>
+  <div class="mcats" data-cats data-step="73"></div>
+  <div class="mlist" id="m-list" hidden></div>
+ </div>
+ <div class="mdet" id="m-detalle" data-st="2"><div id="m-detBody"></div></div>
+</section>
+
+<!-- VISITÁNOS -->
+<section class="mv" id="mv-visitanos" style="height:2867px">
+ <div class="mvh"><h1><span>VISITÁ</span><b>EL PASAJE</b></h1></div>
+ <h2 class="mt2 abs" style="left:22px;top:290px">Ubicación</h2>
+ <div class="mvrow" style="top:336px"><svg width="34" height="36" style="stroke:#222b54"><use href="#ic-pin"/></svg><div><b>C. 50 575, entre 6 y 7</b>La Plata, Provincia de Buenos Aires</div></div>
+ <div class="mvrow" style="top:414px"><svg width="34" height="36" viewBox="0 0 24 24" fill="none" stroke="#222b54" stroke-width="1.6"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v3M16 18v3"/><circle cx="8" cy="14.5" r="1"/><circle cx="16" cy="14.5" r="1"/></svg><div><b>¿Como llegar?</b>Lineas de colectivo: Este, Oeste, Norte Sur,<br>275, Estación de tren: La Plata</div></div>
+ <div class="mvrow" style="top:503px"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#222b54" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Horarios</b>Lunes a Domingo<br>de 8 a 22 h <span id="m-openNow"></span></div></div>
+ <a class="mpill abs" href="https://www.google.com/maps/dir/?api=1&destination=Pasaje+Dardo+Rocha+La+Plata" target="_blank" rel="noopener" style="left:22px;top:578px;width:184px;height:52px;font-size:16px;color:#111">¿Como llegar?</a>
+ <a class="mvmap" href="https://www.google.com/maps/search/?api=1&query=Pasaje+Dardo+Rocha+La+Plata" target="_blank" rel="noopener" aria-label="Ver en Google Maps"><span class="mpin"><svg width="38" height="44" style="fill:#fff;stroke:#222b54"><use href="#ic-pin"/></svg><span>Pasaje Dardo Rocha</span></span></a>
+ <h2 class="mt2 abs" style="left:20px;top:1130px">Mapa del pasaje</h2>
+ <p class="abs" style="left:20px;top:1170px;width:300px;font-size:16px;line-height:1.18;color:#7a7c87">Explorá el Pasaje y conocé la ubicación de cada espacio.</p>
+ <ul class="mlegend" id="m-legend"></ul>
+ <div class="mplan plan" id="m-plan"><img src="img/plano-design.png" alt="Plano del Pasaje Dardo Rocha"><div class="ptip"></div></div>
+ <button class="mpill abs" data-bigmap style="left:120px;top:1898px;width:185px;height:52px;font-size:16px"><svg width="24" height="24" style="stroke:#222b54"><use href="#ic-dl"/></svg>Descargar mapa</button>
+ <h2 class="mt2 abs" id="m-agenda" style="left:20px;top:2058px">Proximas actividades</h2>
+ <div class="mcar" id="mCarVis" style="top:2118px;height:200px" data-box="52,0,318,200" data-a="8,384,78"></div>
+ <div class="mag">
+  <div class="mag-h"><h2>Agenda</h2><p>Filtrá por categoría</p>
+   <div class="selw"><select id="m-agCat" aria-label="Categoría"><option value="">Todas las categorías</option></select><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#222b54" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg></div></div>
+  <div class="mag-l" id="m-agList"></div>
+ </div>
+ <svg class="deco" style="left:-2px;top:2740px;width:54px;height:170px"><use href="#arch"/></svg>
+ <svg class="deco" style="left:120px;top:2758px;width:86px;height:86px"><use href="#ring"/></svg>
+ <svg class="deco" style="left:238px;top:2762px;width:60px;height:30px"><use href="#dia2h"/></svg>
+ <svg class="deco" style="left:222px;top:2812px;width:58px;height:110px"><use href="#arch"/></svg>
+ <svg class="deco" style="left:320px;top:2776px;width:84px;height:84px"><use href="#ring"/></svg>
+</section>
+
+<!-- MENÚ -->
+<div class="menu" id="mMenu" role="dialog" aria-modal="true" aria-label="Menú">
+ <div class="in">
+  <div class="top"></div>
+  <a class="logo" href="#inicio" style="position:absolute;left:22px;top:30px;width:98px" data-mclose><img src="img/logo.png" alt="Dardo Rocha" style="width:98px"></a>
+  <button class="x" id="mClose" aria-label="Cerrar menú"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#222b54" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <nav aria-label="Principal">
+   <a href="#institucion" data-nav="institucion" data-mclose><span>Institución</span></a>
+   <a href="#espacios" data-nav="espacios" data-mclose><span>Espacios</span></a>
+   <a href="#visitanos" data-nav="visitanos" data-mclose><span>Visitános</span></a>
+  </nav>
+  <svg style="position:absolute;left:15px;top:698px;width:54px;height:110px" viewBox="0 0 54 110"><path d="M5 110V27a22 22 0 0 1 44 0v83" fill="none" stroke="#222b54" stroke-width="9"/></svg>
+  <svg style="position:absolute;left:100px;top:752px;width:66px;height:33px"><use href="#dia2h" style="--c:#18577b"/></svg>
+  <svg style="position:absolute;left:200px;top:702px;width:80px;height:80px"><use href="#ring"/></svg>
+  <svg style="position:absolute;left:295px;top:660px;width:32px;height:66px"><use href="#dia2v"/></svg>
+  <svg style="position:absolute;left:360px;top:630px;width:52px;height:180px" viewBox="0 0 52 180"><path d="M5 180V26a21 21 0 0 1 42 0v154" fill="none" stroke="#222b54" stroke-width="9"/></svg>
+ </div>
+</div>
+</div>
+
+
+<style>
+dialog{border:0;border-radius:20px;padding:0;width:min(560px,92vw);box-shadow:0 30px 60px rgba(0,0,0,.3);font-family:Inter,system-ui,sans-serif;color:#4a4c55}
+dialog::backdrop{background:rgba(20,24,60,.55)}
+.dlg{position:relative}
+.dlg img{width:100%;height:260px;object-fit:cover;display:block;border-radius:20px 20px 0 0}
+.dlg .in{padding:20px 24px 24px;background:#ececec}
+.dlg h3{font-size:22px;font-weight:800;color:#222b54;margin:0 0 8px}
+.dlg p{margin:0 0 12px;font-size:16px;line-height:1.4}
+.dlg .lbl{font-size:14px;color:#777;display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.dlg dt{font-weight:700;color:#4a4c55;font-size:15px}.dlg dd{margin:0 0 10px;font-size:15px}
+.dlg .x{position:absolute;left:14px;top:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dlg .acts{display:flex;gap:10px;justify-content:center;margin-top:8px}
+.dlg .b{border:0;border-radius:999px;height:44px;padding:0 26px;font:700 16px Inter,sans-serif;cursor:pointer;box-shadow:0 4px 8px rgba(0,0,0,.2);background:#fff;color:#534495;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.dlg .b.v{background:#534495;color:#fff}
+.dlg .b:hover{background:#534495;color:#ededed}.dlg .b.v:hover{background:#ededed;color:#534495}
+</style>
+<dialog id="dlg"><div class="dlg"><button class="x" aria-label="Cerrar" data-close><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><div id="dlgBody"></div></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const app=$('#app'),mapp=$('#mapp');
+let Z=1,MOB=false;
+/* Escritorio: lienzo 1920 · Celular: lienzo 426. Se elige por ancho de ventana. */
+function fit(){
+ const w=document.documentElement.clientWidth;const was=MOB;MOB=w<768;
+ document.body.classList.toggle('mob',MOB);
+ if(MOB){Z=w/426;mapp.style.zoom=Z}else{Z=Math.max(w,960)/1920;app.style.zoom=Z}
+ if(was!==MOB&&current){current='';route(true)}
+}
+const P=id=>document.getElementById((MOB?'m-':'')+id);
+function goTo(el,off=110){if(!el)return;const y=el.getBoundingClientRect().top+scrollY-off*Z;scrollTo({top:Math.max(0,y),behavior:'smooth'})}
+
+/* ---------- Datos ---------- */
+const MES={SEP:'septiembre',OCT:'octubre',NOV:'noviembre'},MN={SEP:9,OCT:10,NOV:11};
+const EVENTS=[
+ {id:'banda',t:'Banda musical<br>en vivo',full:'Banda musical en vivo',w:'Vier',d:13,m:'NOV',h:'19 h',cat:'Pasaje Dardo Rocha',img:'img/banda.jpg',pos:'center 35%',lugar:'Nave Central',desc:'Música en vivo en la Nave Central del Pasaje. Entrada libre y gratuita.',car:1},
+ {id:'aniv',t:'Aniversario<br>Dardo Rocha',full:'Aniversario del Pasaje Dardo Rocha',w:'Jue',d:19,m:'NOV',h:'',cat:'Pasaje Dardo Rocha',img:'img/aniversario.jpg',pos:'center 8%',lugar:'Todo el Pasaje',desc:'"El Pasaje a través del tiempo": un recorrido por la historia del edificio, de estación de tren a casa de la cultura.',car:1},
+ {id:'kermes',t:'Kermés<br>Escuela taller',full:'Kermés "Jugando también se aprende"',w:'Dom',d:25,m:'OCT',h:'14 h - 21 h',cat:'Escuela Taller',img:'img/kermes.jpg',pos:'50% 90%',size:'165% auto',lugar:'Escuela Taller, segundo piso',desc:'Juegos, talleres abiertos y propuestas para toda la familia organizadas por la Escuela Taller.',car:1},
+ {id:'expo',full:'Exposición de arte',w:'Lun',d:14,m:'SEP',h:'16 h - 20 h',cat:'MACLA',img:'img/macla.jpg',lugar:'MACLA, planta baja',desc:'Muestra de arte contemporáneo latinoamericano.'},
+ {id:'visita',full:'Visita guiada a la colección',w:'Sáb',d:21,m:'NOV',h:'17 h',cat:'MUMART',img:'img/mumart.jpg',lugar:'MUMART',desc:'Recorrido guiado por la colección del Museo Municipal de Arte.'},
+ {id:'ciclo',full:'Ciclo de cine argentino',w:'Sáb',d:28,m:'NOV',h:'20 h',cat:'Cine',img:'img/cine.jpg',lugar:'Cine Select, segundo piso',desc:'Proyección de clásicos del cine nacional.'}
+];
+const AG_CATS=['Pasaje Dardo Rocha','Escuela Taller','MACLA','MUMART','Cine'];
+const CATS=['Idiomas','Plástica','Letras','Teatro','Danzas','Medios','Música'];
+const W=(n,d,h,aula)=>({n,d,h,aula:aula||'2do piso'});
+const TALLERES={adultos:{
+ Idiomas:[W('Inglés Inicial','Primeros pasos para comunicarte en inglés en situaciones cotidianas.','Lunes de 18 a 19:30'),W('Italiano','Lengua y cultura italiana con práctica de conversación.','Miércoles de 18 a 19:30'),W('Portugués','Comprensión y conversación en portugués de Brasil.','Jueves de 17 a 18:30')],
+ 'Plástica':[W('Dibujo y pintura','Técnicas de dibujo, color y composición para todos los niveles.','Martes de 16 a 18'),W('Cerámica','Modelado a mano, texturas y esmaltes.','Viernes de 15 a 17'),W('Encuadernación Artesanal','Aprendé técnicas tradicionales de encuadernación y creá tu propio libro de manera artesanal, explorando materiales, costuras y acabados.','Martes de 18 a 20 h','2do piso Aula 7')],
+ Letras:[W('Escritura creativa','Ejercicios y lecturas para encontrar tu propia voz.','Lunes de 17 a 19'),W('Taller de poesía','Lectura y escritura de poesía contemporánea.','Miércoles de 19 a 20:30')],
+ Teatro:[W('Teatro inicial','Juego, cuerpo y voz para dar los primeros pasos en escena.','Martes de 19 a 21'),W('Clown','Humor, ridículo y presencia escénica.','Sábados de 11 a 13')],
+ Danzas:[W('Jazz Principiante','Técnica básica de jazz, coordinación y coreografías simples.','Lunes de 18 a 19'),W('Jazz Intermedio','Combinaciones y coreografías de mayor complejidad.','Lunes de 19 a 20'),W('Yoga','Posturas, respiración y relajación para cuerpo y mente.','Miércoles de 9 a 10'),W('Zumba','Una actividad dinámica que combina ejercicio y baile al ritmo de diferentes estilos musicales. Ideal para moverse, liberar energía y disfrutar de una propuesta activa y divertida.','Martes de 17:30 a 18:30'),W('Ball Room “Vogue Femme”','Estética y técnica del vogue femme de la cultura ballroom.','Viernes de 20 a 21:30'),W('Danzas árabe','Movimientos, ritmos y expresión de la danza árabe.','Jueves de 18 a 19'),W('Streching','Elongación y flexibilidad para todas las edades.','Martes y jueves de 9 a 10'),W('Tango','Abrazo, caminata y figuras básicas del tango.','Viernes de 19 a 20:30'),W('Danzas clásicas Inicial','Barra, centro y fundamentos de la danza clásica.','Lunes y miércoles de 17 a 18'),W('Danzas clásicas Intermedio','Técnica clásica con mayor exigencia y repertorio.','Lunes y miércoles de 18 a 19:30')],
+ Medios:[W('Fotografía','Cámara, luz y composición, con salidas por la ciudad.','Sábados de 10 a 12'),W('Edición de video','Del guion al montaje con herramientas gratuitas.','Jueves de 19 a 21')],
+ 'Música':[W('Guitarra','Acordes, rasgueos y canciones populares.','Martes de 18 a 19'),W('Canto','Técnica vocal, respiración e interpretación.','Miércoles de 17 a 18:30'),W('Coro','Ensamble vocal abierto a la comunidad.','Sábados de 11 a 13')]},
+ ninos:{
+ Idiomas:[W('Inglés para chicos','Canciones, juegos y cuentos en inglés (6 a 12 años).','Sábados de 10 a 11')],
+ 'Plástica':[W('Pequeños artistas','Pintura, collage y modelado (5 a 8 años).','Miércoles de 17 a 18'),W('Historieta','Dibujo de personajes y viñetas (9 a 12 años).','Viernes de 17 a 18:30')],
+ Letras:[W('Cuentos y juegos','Lectura y escritura a través del juego (6 a 9 años).','Jueves de 17 a 18')],
+ Teatro:[W('Teatro infantil','Juego teatral, improvisación y creación de escenas.','Sábados de 11 a 12:30')],
+ Danzas:[W('Danza jazz kids','Ritmo, coordinación y coreografías divertidas.','Martes de 17 a 18'),W('Danzas clásicas infantil','Primeros pasos de la danza clásica (4 a 7 años).','Lunes de 17 a 18'),W('Ritmos urbanos','Hip hop y estilos urbanos (9 a 12 años).','Jueves de 18 a 19')],
+ Medios:[W('Radio para chicos','Armamos un programa de radio de principio a fin.','Viernes de 18 a 19')],
+ 'Música':[W('Iniciación musical','Ritmo, canto y exploración de instrumentos (4 a 7 años).','Sábados de 10 a 11'),W('Percusión','Tambores, ritmos y ensamble (8 a 12 años).','Miércoles de 18 a 19')]}};
+const PLAN=[
+ {id:'macla',n:'MACLA',k:'1',c:'n-o',pts:[[105,405]],f:'Planta baja, sobre calle 50'},
+ {id:'mumart',n:'Mumart',k:'2',c:'n-o',pts:[[105,113]],f:'Planta baja'},
+ {id:'cine',n:'Cine Select',k:'3',c:'n-o',pts:[[349,108]],f:'Segundo piso'},
+ {id:'escuela',n:'Escuela Taller',k:'4',c:'n-v',pts:[[105,240]],f:'Segundo piso'},
+ {id:'auditorio',n:'Auditorio',k:'',c:'n-n',pts:[[866,243]],f:'Segundo piso'},
+ {id:'banos',n:'Baños',k:'',c:'n-n',pts:[[280,440],[685,440]],f:'Planta baja, a ambos lados',icon:1}
+];
+
+
+
+/* ---------- Router ---------- */
+const VIEWS=['inicio','institucion','espacios','visitanos'];
+const PARENT={historia:'institucion',agenda:'visitanos',contacto:'inicio',actividades:'espacios',detalle:'espacios'};
+const OFF={d:{agenda:140,actividades:150,detalle:0,historia:110,contacto:110},m:{agenda:90,actividades:50,detalle:0,historia:80,contacto:0}};
+let current='';
+let stage=0;
+const ST_H={d:[1110,2026,3203],m:[660,1620,2420]};
+function setStage(n){
+ const prev=stage;stage=n;
+ $$('[data-st]').forEach(el=>{const show=+el.dataset.st<=n;const was=!el.classList.contains('st-hide');el.classList.toggle('st-hide',!show);if(show&&!was){el.classList.remove('st-anim');void el.offsetWidth;el.classList.add('st-anim')}});
+ $('#v-espacios').style.height=ST_H.d[n]+'px';$('#mv-espacios').style.height=ST_H.m[n]+'px';
+ if(n<1&&typeof closeList==='function'&&open)closeList();
+}
+function route(keep){
+ const h=location.hash.slice(1)||'inicio';
+ const view=VIEWS.includes(h)?h:(PARENT[h]||'inicio');
+ if(view!==current){
+  $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
+  $$('.mv').forEach(v=>v.classList.toggle('on',v.id==='mv-'+view));
+  $$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.nav===view));
+  current=view;
+  document.title=({inicio:'Pasaje Dardo Rocha',institucion:'Institución · Pasaje Dardo Rocha',espacios:'Espacios · Pasaje Dardo Rocha',visitanos:'Visitános · Pasaje Dardo Rocha'})[view];
+ }
+ if(keep!==true){
+  if(h==='espacios')setStage(0);else if(h==='actividades')setStage(Math.max(stage,1));else if(h==='detalle')setStage(2);
+ }
+ if(keep===true)return;
+ const tgt=VIEWS.includes(h)?null:P(h);
+ if(tgt) requestAnimationFrame(()=>goTo(tgt,(MOB?OFF.m:OFF.d)[h]??110)); else scrollTo(0,0);
+}
+addEventListener('hashchange',()=>route());
+fit();addEventListener('resize',fit);
+
+/* ---------- Menú celular ---------- */
+const menu=$('#mMenu');
+function menuOpen(on){menu.classList.toggle('on',on);$('#mBurger').setAttribute('aria-expanded',on);document.documentElement.style.overflow=on?'hidden':'';if(on)$('#mClose').focus()}
+$('#mBurger').onclick=()=>menuOpen(true);
+$('#mClose').onclick=()=>menuOpen(false);
+menu.addEventListener('click',e=>{if(e.target.closest('[data-mclose]'))menuOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('on'))menuOpen(false)});
+$('#mHistBtn').onclick=()=>{const m=$('#mHistMore'),o=m.hidden;m.hidden=!o;$('#mHistBtn').textContent=o?'Ver menos':'Ver más de historia';$('#mHistBtn').setAttribute('aria-expanded',o)};
+
+/* ---------- Hero (escritorio y celular) ---------- */
+const heroes=[['#hero','#dots'],['#mHero','#mDots']].map(([h,d])=>({s:$$(h+' .slide'),d:$(d)}));
+let si=0,timer;
+heroes.forEach(H=>{H.d.innerHTML=H.s.map((_,i)=>`<button aria-label="Imagen ${i+1}" class="${i?'':'on'}"></button>`).join('');[...H.d.children].forEach((b,i)=>b.onclick=()=>{show(i);auto()})});
+function show(i){si=(i+3)%3;heroes.forEach(H=>{H.s.forEach((s,k)=>s.classList.toggle('on',k===si));[...H.d.children].forEach((b,k)=>b.classList.toggle('on',k===si))})}
+function auto(){clearInterval(timer);timer=setInterval(()=>show(si+1),6000)}
+auto();
+{let x0=null;$('#mHero').addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});$('#mHero').addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){show(si+(dx<0?1:-1));auto()}x0=null})}
+
+/* ---------- Carruseles ---------- */
+const CAR=EVENTS.filter(e=>e.car);let order=[0,1,2];
+function card(e,pos,box,mid){const [x,y,w,h]=box;
+ return `<button class="ev${mid?' mid':''}" data-ev="${e.id}" data-pos="${pos}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px" aria-label="${esc(e.full)}, ${e.d} de ${MES[e.m]}">
+ <div class="ph" style="background-image:url(${e.img});background-position:${e.pos};${e.size?'background-size:'+e.size:''}"></div>
+ <div class="meta"><div class="dt">${e.w}<b>${e.d}</b>${e.m}</div><div class="tt">${e.t}${e.h?`<small>${e.h}</small>`:''}</div></div></button>`}
+const arrows=(al,ar,ay,cls,sz)=>`<button class="${cls}" data-dir="-1" aria-label="Anterior" style="left:${al}px;top:${ay}px"><svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 4l-8 8 8 8"/></svg></button>
+ <button class="${cls}" data-dir="1" aria-label="Siguiente" style="left:${ar}px;top:${ay}px"><svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 4l8 8-8 8"/></svg></button>`;
+function drawCar(){
+ $$('.car').forEach(c=>{
+  const box=k=>c.dataset[k].split(',').map(Number);const [al,ar,ay]=c.dataset.a.split(',').map(Number);
+  c.innerHTML=card(CAR[order[0]],'l',box('l'))+card(CAR[order[1]],'m',box('m'),1)+card(CAR[order[2]],'r',box('r'))+arrows(al,ar,ay,'arr',34);
+ });
+ $$('.mcar').forEach(c=>{const [al,ar,ay]=c.dataset.a.split(',').map(Number);c.innerHTML=card(CAR[order[1]],'m',c.dataset.box.split(',').map(Number))+arrows(al,ar,ay,'marr',30)});
+}
+function rot(d){order=d>0?[order[1],order[2],order[0]]:[order[2],order[0],order[1]];drawCar()}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('.arr,.marr');if(a){rot(+a.dataset.dir);return}
+ const c=e.target.closest('.car .ev,.mcar .ev');if(c){if(c.dataset.pos==='l')rot(-1);else if(c.dataset.pos==='r')rot(1);else openEvent(c.dataset.ev)}
+});
+document.addEventListener('keydown',e=>{if(document.activeElement?.closest?.('.car,.mcar')){if(e.key==='ArrowLeft')rot(-1);if(e.key==='ArrowRight')rot(1)}});
+$$('.mcar').forEach(c=>{let x0=null;c.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});c.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)rot(dx<0?1:-1);x0=null})});
+drawCar();
+
+/* ---------- Diálogo ---------- */
+const dlg=$('#dlg');
+function openDlg(html){$('#dlgBody').innerHTML=html;dlg.showModal()}
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()});
+const infoIc='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>';
+function openEvent(id){
+ const ev=EVENTS.find(x=>x.id===id);const g=store.get('dr-going',[]).includes(id);
+ openDlg(`<img src="${ev.img}" alt="" style="object-position:${ev.pos||'center'}"><div class="in"><div class="lbl">${infoIc}Detalles de la actividad</div>
+ <h3>${esc(ev.full)}</h3><p>${esc(ev.desc)}</p><dl><dt>Fecha</dt><dd>${ev.w} ${ev.d} de ${MES[ev.m]}${ev.h?' · '+ev.h:''}</dd><dt>Lugar</dt><dd>${esc(ev.lugar)}</dd></dl>
+ <div class="acts"><button class="b${g?' v':''}" data-going="${id}">${g?'Agendado ✓':'Agendar'}</button></div></div>`);
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-going]');if(!b)return;
+ let g=store.get('dr-going',[]);const id=b.dataset.going;
+ g=g.includes(id)?g.filter(x=>x!==id):[...g,id];store.set('dr-going',g);
+ const on=g.includes(id);b.textContent=on?'Agendado ✓':'Agendar';b.classList.toggle('v',on);drawAgenda();
+});
+
+/* ---------- Agenda ---------- */
+let agAll=false;
+$$('#agCat,#m-agCat').forEach(s=>{s.innerHTML+=AG_CATS.map(c=>`<option>${esc(c)}</option>`).join('');s.value=store.get('dr-cat','');s.onchange=()=>{store.set('dr-cat',s.value);agAll=false;drawAgenda()}});
+function drawAgenda(){
+ const c=store.get('dr-cat','');$$('#agCat,#m-agCat').forEach(s=>s.value=c);const g=store.get('dr-going',[]);
+ const list=EVENTS.filter(e=>!c||e.cat===c).sort((a,b)=>MN[a.m]-MN[b.m]||a.d-b.d);
+ const mark=e=>g.includes(e.id)?' <b style="color:var(--vio)">· agendado ✓</b>':'';
+ $('#agList').innerHTML=list.length?list.map(e=>`<button class="ag-row" data-agev="${e.id}"><div class="ag-d">${e.w.toUpperCase().slice(0,3)}<b>${e.d}</b>${e.m}</div>
+  <div class="ag-t">${esc(e.full)}${mark(e)}</div><span class="tag">${esc(e.cat.toUpperCase())}</span></button>`).join(''):'<div class="empty">No hay actividades en esta categoría.</div>';
+ $('#v-visitanos').style.height=Math.max(3241,2722+186+list.length*106+140)+'px';
+ const ml=agAll?list:list.slice(0,3);
+ $('#m-agList').innerHTML=(list.length?ml.map(e=>`<button class="mag-row" data-agev="${e.id}"><div class="mag-d">${e.w.toUpperCase().slice(0,3)}<b>${e.d}</b>${e.m}</div>
+  <div class="mag-t">${esc(e.full)}${mark(e)}</div>${e.cat==='Pasaje Dardo Rocha'?'<span></span>':`<span class="mtag">${esc(e.cat.toUpperCase())}</span>`}</button>`).join(''):'<div class="mempty">No hay actividades en esta categoría.</div>')+
+  (list.length>3?`<button class="mmore" id="mAgMore">${agAll?'Ver menos':'Ver más agenda'}</button>`:'<div style="height:12px"></div>');
+ const mb=$('#mAgMore');if(mb)mb.onclick=()=>{agAll=!agAll;drawAgenda()};
+ requestAnimationFrame(()=>{$('#mv-visitanos').style.height=Math.max(2867,2425+$('.mag').offsetHeight+150)+'px'});
+}
+drawAgenda();
+document.addEventListener('click',e=>{const r=e.target.closest('[data-agev]');if(r)openEvent(r.dataset.agev)});
+
+/* ---------- Plano ---------- */
+const bathIc=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="#fff"><circle cx="8" cy="5" r="2"/><circle cx="16" cy="5" r="2"/><path d="M6 8h4l.6 6H9v6H7v-6H5.4zM14 8h4l1.8 7H18v5h-4v-5h-1.8z"/></svg>`;
+[['#legend','#plan',1,30],['#m-legend','#m-plan',395/970,26]].forEach(([lg,pl,k,ic])=>{
+ $(lg).innerHTML=PLAN.map(p=>`<li><button data-pl="${p.id}"><span class="num ${p.c}">${p.icon?bathIc(ic):p.k}</span>${p.n}</button></li>`).join('');
+ $(pl).dataset.k=k;
+ $(pl).insertAdjacentHTML('beforeend',PLAN.flatMap(p=>p.pts.map(([x,y])=>`<button class="hot" data-pl="${p.id}" style="left:${x*k}px;top:${y*k}px" aria-label="${p.n}"></button>`)).join(''));
+});
+function focusPlan(id){
+ const p=PLAN.find(x=>x.id===id);
+ $$('[data-pl]').forEach(b=>b.classList.toggle('on',b.dataset.pl===id));
+ $$('#plan,#m-plan').forEach(pl=>{const k=+pl.dataset.k,t=pl.querySelector('.ptip');t.innerHTML=`${p.n}<small>${p.f}</small>`;t.style.left=p.pts[0][0]*k+'px';t.style.top=p.pts[0][1]*k+'px';t.classList.add('on')});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(b)focusPlan(b.dataset.pl)});
+$$('#legend button').forEach(b=>b.onmouseenter=()=>focusPlan(b.dataset.pl));
+const bigMap=()=>openDlg(`<img src="img/plano-design.png" alt="Plano del Pasaje Dardo Rocha" style="height:auto;object-fit:contain;background:#fff"><div class="in"><h3>Mapa del pasaje</h3><p>Para guardarlo, mantené apretado o hacé clic derecho sobre el plano y elegí <b>Guardar imagen</b>.</p></div>`);
+$('#bigMap').onclick=bigMap;$$('[data-bigmap]').forEach(b=>b.onclick=bigMap);
+{const h=new Date().getHours();const t=h>=8&&h<22?'· <b style="display:inline;color:#2e7d4f">abierto ahora</b>':'· cerrado ahora';$('#openNow').innerHTML=t;$('#m-openNow').innerHTML=t}
+
+/* ---------- Actividades (Educación) ---------- */
+let age='adultos',cat=null,open=false,dAge='adultos',dCat='Danzas',taller='Zumba';
+const CAT_BG={Idiomas:'img/educacion.jpg','Plástica':'img/escuela.jpg',Letras:'img/educacion.jpg',Teatro:'img/cine.jpg',Danzas:'img/danza.jpg',Medios:'img/cine.jpg','Música':'img/banda.jpg'};
+const TINTED=['img/danza.jpg','img/fachada-azul.jpg'];
+$$('#actividades,#m-actividades').forEach(p=>p.innerHTML=[...new Set(['img/fachada-azul.jpg',...Object.values(CAT_BG)])].map(src=>`<div class="bgl${TINTED.includes(src)?'':' tint'}" data-src="${src}" style="${TINTED.includes(src)?`background-image:url(${src})`:`--img:url(${src})`}"></div>`).join(''));
+function drawTalleres(){
+ $$('[data-seg]').forEach(s=>s.innerHTML=[['ninos','Niños'],['adultos','Jovenes/Adultos']].map(([k,l])=>`<button data-age="${k}" class="${k===age?'on':''}" aria-pressed="${k===age}">${l}</button>`).join(''));
+ $$('[data-cats]').forEach(s=>{const st=+(s.dataset.step||76);s.innerHTML=CATS.map((c,i)=>`<button data-cat="${c}" class="${open&&c===cat?'on':''}" aria-expanded="${open&&c===cat}" style="top:${i*st}px">${c}</button>`).join('')});
+ const bk=open?(CAT_BG[cat]||'img/fachada-azul.jpg'):'img/fachada-azul.jpg';$$('.bgl').forEach(l=>l.classList.toggle('on',l.dataset.src===bk));
+ $('#m-actsWrap').classList.toggle('mopen',open);
+ const L=open?(TALLERES[age][cat]||[]):[];
+ const items=L.length?L.map(t=>`<button data-t="${esc(t.n)}" class="${dAge===age&&dCat===cat&&t.n===taller?'on':''}">${esc(t.n)}</button>`).join(''):'<p class="none">Todavía no hay talleres en esta disciplina.</p>';
+ const li=$('#list'),ml=$('#m-list');li.hidden=ml.hidden=!open;
+ if(!open)return;
+ li.innerHTML=items;li.style.height=Math.max(160,28+L.length*52+26)+'px';
+ ml.innerHTML=items+'<button class="cl" data-mlclose aria-label="Cerrar lista">×</button>';
+}
+let hoverT=null,closeT=null;
+function showCat(k){clearTimeout(closeT);if(open&&cat===k)return;cat=k;open=true;reopen();if(MOB)requestAnimationFrame(()=>{const r=$('#m-list').getBoundingClientRect();if(r.top<115*Z||r.top>innerHeight*.6)goTo($('#m-list'),125)})}
+function closeList(){open=false;drawTalleres()}
+document.addEventListener('mouseover',e=>{
+ if(MOB)return;
+ const c=e.target.closest('#app [data-cat]');
+ if(c){clearTimeout(closeT);clearTimeout(hoverT);const k=c.dataset.cat;hoverT=setTimeout(()=>showCat(k),open?60:120);return}
+ if(e.target.closest('#list')){clearTimeout(closeT);clearTimeout(hoverT);return}
+ if(open&&current==='espacios'){clearTimeout(hoverT);clearTimeout(closeT);closeT=setTimeout(closeList,450)}
+});
+document.addEventListener('focusin',e=>{const c=e.target.closest('#app [data-cat]');if(c)showCat(c.dataset.cat)});
+function reopen(){$$('#list,#m-list').forEach(l=>{l.hidden=true;void l.offsetWidth});drawTalleres()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open)closeList()});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#actividades"]');if(a&&location.hash==='#actividades'){e.preventDefault();route()}});
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-mlclose]')){closeList();return}
+ const a=e.target.closest('[data-age]');if(a){age=a.dataset.age;open?reopen():drawTalleres();return}
+ const c=e.target.closest('[data-cat]');if(c){clearTimeout(hoverT);if(MOB&&open&&cat===c.dataset.cat)closeList();else showCat(c.dataset.cat);return}
+ const t=e.target.closest('#list [data-t],#m-list [data-t]');if(t){taller=t.dataset.t;dAge=age;dCat=cat;if(MOB)open=false;drawTalleres();drawDetail();setStage(2);requestAnimationFrame(()=>goTo(P('detalle'),0));return}
+ if(open&&current==='espacios'&&!e.target.closest('#list,#m-list,dialog'))closeList();
+});
+const F=[['nombre','Nombre y apellido','text'],['dni','DNI','text'],['nac','Fecha de nacimiento','text'],['tel','Telefono','tel'],['email','Email','email']];
+function drawDetail(){
+ const t=(TALLERES[dAge][dCat]||[]).find(x=>x.n===taller);
+ [['#detBody','',674,65],['#m-detBody','m-',410,52]].forEach(([root,p,y0,st])=>{
+  const R=$(root);
+  if(!t){R.innerHTML='<h2>Elegí un taller</h2>';return}
+  const mine=store.get('dr-ins',[]).find(m=>m.taller===t.n);
+  R.innerHTML=`<h2>${esc(t.n)}</h2><p class="desc">${esc(t.d)}</p><p class="when"><b>Dias y horarios:</b> ${esc(t.h)}</p>
+  <h3>Inscribite</h3><form id="${p}insForm" novalidate>${F.map(([id,l,ty],i)=>`<input class="fld" id="${p}i-${id}" type="${ty}" placeholder="${l}" aria-label="${l}${id==='nac'?' (dd/mm/aaaa)':''}" ${id==='dni'||id==='nac'?'inputmode="numeric"':''} style="top:${y0+i*st}px" ${mine?'disabled':''} value="${mine?esc(mine[id]||''):''}"><span class="ierr" id="${p}i-${id}E" style="top:${y0+i*st}px"></span>`).join('')}
+  <button class="pill confirm${mine?' done':''}" type="submit" ${mine?'disabled':''}>${mine?'Confirmado ✓':'Confirmar'}</button></form>
+  ${mine?`<p class="done-msg">Ya estás inscripto/a a ${esc(t.n)}. <button class="pill" data-undo style="height:36px;padding:0 16px;font-size:14px;margin-left:8px">Cancelar inscripción</button></p>`:''}`;
+  if(mine){R.querySelector('[data-undo]').onclick=()=>{store.set('dr-ins',store.get('dr-ins',[]).filter(m=>m.taller!==t.n));drawDetail()};return}
+  $('#'+p+'insForm').onsubmit=e=>{e.preventDefault();
+   const v=id=>$('#'+p+'i-'+id).value.trim();const errs={};
+   if(v('nombre').split(/\s+/).length<2)errs.nombre='Escribí nombre y apellido.';
+   if(!/^\d{7,8}$/.test(v('dni').replace(/\./g,'')))errs.dni='El DNI debe tener 7 u 8 números.';
+   {const m=v('nac').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);const dt=m&&new Date(+m[3],m[2]-1,+m[1]);if(!m||dt.getDate()!==+m[1]||dt>new Date()||+m[3]<1900)errs.nac='Usá el formato dd/mm/aaaa.'}
+   if(v('tel').replace(/\D/g,'').length<8)errs.tel='Revisá el teléfono.';
+   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')))errs.email='Revisá el email.';
+   F.forEach(([id])=>{$('#'+p+'i-'+id).setAttribute('aria-invalid',!!errs[id]);$('#'+p+'i-'+id+'E').textContent=errs[id]||''});
+   if(Object.keys(errs).length){$('#'+p+'i-'+Object.keys(errs)[0]).focus();return}
+   const all=store.get('dr-ins',[]);const rec={taller:t.n};F.forEach(([id])=>rec[id]=v(id));all.push(rec);store.set('dr-ins',all);
+   drawDetail();
+  };
+ });
+}
+drawTalleres();drawDetail();
+
+/* ---------- Contacto ---------- */
+['','m-'].forEach(p=>{
+ $('#'+p+'contactForm').onsubmit=e=>{e.preventDefault();
+  const E=$('#'+p+'cEmail'),M=$('#'+p+'cMsg');const em=E.value.trim(),ms=M.value.trim();
+  const e1=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)?'':'Revisá el email.',e2=ms.length>=5?'':'Escribí tu mensaje.';
+  E.setAttribute('aria-invalid',!!e1);M.setAttribute('aria-invalid',!!e2);$('#'+p+'cEmailE').textContent=e1;$('#'+p+'cMsgE').textContent=e2;
+  if(e1||e2)return;
+  const msgs=store.get('dr-msgs',[]);msgs.push({em,ms,at:new Date().toLocaleString('es-AR')});store.set('dr-msgs',msgs);
+  $('#'+p+'sent').textContent='¡Gracias! Recibimos tu mensaje.';e.target.reset();
+ };
+});
+
+/* ---------- App ---------- */
+document.addEventListener('click',e=>{if(e.target.closest('[data-app]'))openDlg('<div class="in" style="padding-top:64px;border-radius:20px"><h3>Descargá la app</h3><p>La app del Pasaje Dardo Rocha está en desarrollo. Muy pronto vas a poder ver la agenda, inscribirte a talleres y recorrer el mapa desde tu celular.</p></div>')});
+
+/* ---------- Búsqueda ---------- */
+const IDX=[
+ ...EVENTS.map(e=>({t:e.full,k:e.d+' '+e.m+' · '+e.cat,go:()=>{location.hash='agenda';setTimeout(()=>openEvent(e.id),500)}})),
+ ...Object.entries(TALLERES).flatMap(([a,o])=>Object.entries(o).flatMap(([c,l])=>l.map(t=>({t:t.n,k:'Taller · '+c+(a==='ninos'?' · Niños':''),go:()=>{age=dAge=a;cat=dCat=c;open=true;taller=t.n;drawTalleres();drawDetail();if(location.hash==='#detalle')route();else location.hash='detalle'}})))),
+ ...['MACLA','MUMART','Cine Select','Escuela Taller','Auditorio','Baños'].map((n,i)=>({t:n,k:'Mapa del pasaje',go:()=>{location.hash='visitanos';setTimeout(()=>{goTo(P('plan'),200);focusPlan(PLAN[[0,1,2,3,4,5][i]].id)},80)}})),
+ {t:'Historia del edificio',k:'Institución',go:()=>location.hash='historia'},
+ {t:'Cómo llegar y horarios',k:'Visitános',go:()=>location.hash='visitanos'},
+ {t:'Agenda',k:'Visitános',go:()=>location.hash='agenda'},
+ {t:'Contacto',k:'Formulario',go:()=>location.hash='contacto'}
+];
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+let hits=[],sel=0;
+function search(){
+ const q=norm($('#q').value.trim());const r=$('#results');
+ if(!q){r.classList.remove('on');return}
+ hits=IDX.filter(i=>norm(i.t+' '+i.k).includes(q)).slice(0,8);sel=0;
+ r.innerHTML=hits.length?hits.map((h,i)=>`<button role="option" data-i="${i}" class="${i?'':'sel'}">${esc(h.t)}<small>${esc(h.k)}</small></button>`).join(''):'<p>Sin resultados.</p>';
+ r.classList.add('on');
+}
+function pick(i){const h=hits[i];if(!h)return;$('#results').classList.remove('on');$('#q').value='';$('#q').blur();h.go()}
+$('#q').addEventListener('input',search);
+$('#q').addEventListener('keydown',e=>{
+ if(e.key==='Enter'){e.preventDefault();pick(sel)}
+ if(e.key==='Escape')$('#results').classList.remove('on');
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,Math.min(hits.length-1,sel+(e.key==='ArrowDown'?1:-1)));$$('#results button').forEach((b,i)=>b.classList.toggle('sel',i===sel))}
+});
+$('#results').addEventListener('mousedown',e=>{const b=e.target.closest('[data-i]');if(b){e.preventDefault();pick(+b.dataset.i)}});
+$('#q').addEventListener('blur',()=>setTimeout(()=>$('#results').classList.remove('on'),150));
+
+
+
+setStage(0);
+route();
+}
+</script>
+
+</body>
+</html>
