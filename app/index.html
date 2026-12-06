@@ -325,8 +325,8 @@ a{color:inherit}
 .ov{position:fixed;top:0;bottom:0;left:calc(50% - 221px);width:442px;background:rgba(34,43,84,.72);z-index:60;display:none}
 .ov.on{display:block;animation:fade .2s}
 @keyframes fade{from{opacity:0}}
-.drawer{position:fixed;top:0;bottom:0;left:calc(50% - 221px);width:313px;background:#ececec;z-index:61;transform:translateX(-105%);transition:transform .25s ease-out;display:flex;flex-direction:column;box-shadow:4px 0 20px rgba(0,0,0,.25)}
-.drawer.on{transform:none}
+.drawer{position:fixed;top:0;bottom:0;left:calc(50% - 221px);width:313px;background:#ececec;z-index:61;transform:translateX(-105%);visibility:hidden;transition:transform .25s ease-out,visibility 0s .25s;display:flex;flex-direction:column;box-shadow:4px 0 20px rgba(0,0,0,.25)}
+.drawer.on{transform:none;visibility:visible;transition:transform .25s ease-out,visibility 0s}
 .dw-h{height:106px;border-bottom:1px solid #8a8a8a;padding:42px 29px 0;flex:none}
 .dw-h small{display:block;font-size:13px;color:var(--navy)}
 .dw-h b{display:block;font-size:17px;font-weight:800;color:var(--navy);text-transform:uppercase;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
